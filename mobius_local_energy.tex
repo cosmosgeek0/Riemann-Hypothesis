@@ -1,0 +1,705 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+ pdftitle={Localized mean-square growth of Mobius Dirichlet polynomials},
+ pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\I}{\mathcal I}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\title{Localized mean-square growth of\\M\"obius Dirichlet polynomials}
+\author{\texttt{admin@cosmosgeek.org}\\[2pt]\texttt{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+
+\renewcommand{\ttdefault}{\rmdefault}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\beta_*\) be the supremum of the real parts of the nontrivial
+zeros of the Riemann zeta function. For every fixed \(0<\sigma<1\),
+we prove that
+\[
+ \lim_{N\to\infty}
+ \frac{\log\!\left(1+\int_{-H(N)}^{H(N)}
+       \left|\sum_{n\le N}\mu(n)n^{-\sigma-it}\right|^2\,dt\right)}
+      {\log N}
+ =2\max\{\beta_*-\sigma,0\},
+\]
+whenever \(H(N)\to\infty\) and \(\log H(N)=o(\log N)\).
+The lower bound holds at every sufficiently large integer cutoff.
+More precisely, a zero \(\rho=\sigma+r+i\gamma\), \(r>0\), gives a
+uniform lower bound of size
+\(N^{\,2r-(8/\log5)\log(1+2r/(H-|\gamma|))}\) for
+\(H\ge|\gamma|+32\).
+The proof combines finite M\"obius inversion with a causal rational
+multiplier and an explicitly controlled gamma convolution.
+No zero-simplicity hypothesis or bound for reciprocal zeta derivatives is
+used. The matching upper bound is a classical consequence of a zero-free
+half-plane; a proof is included. The result identifies an energy exponent
+without furnishing a new numerical bound for \(\beta_*\).
+\end{abstract}
+\noindent\textbf{Keywords.}
+M\"obius function; Dirichlet polynomials; localized mean square;
+zeros of the zeta function; Laplace transform.
+
+\section{Statements and comparison with prior work}
+Throughout, \(\log\) is the natural logarithm, \(N\) is a positive integer,
+and \(\mu\) is the ordinary M\"obius function on \(\N\). Put
+\begin{equation}\label{eq:def}
+ A_{N,\sigma}(t)=\sum_{n\le N}\frac{\mu(n)}{n^{\sigma+it}},
+ \qquad
+ \I_{\sigma,H}(N)=\int_{-H}^{H}|A_{N,\sigma}(t)|^2\,dt,
+ \qquad H>0.
+\end{equation}
+There is no factor \(1/(2\pi)\) in this energy. Define
+\begin{equation}\label{eq:beta}
+ \beta_*=\sup\{\Rea\rho:\zeta(\rho)=0,\ 0<\Rea\rho<1\}.
+\end{equation}
+The usual analytic continuation, functional equation, and zero
+distribution of \(\zeta\) give \(1/2\le\beta_*\le1\);
+see \cite[\S\S25.4, 25.10]{DLMF}.
+The supremum need not be attained. Zeros may have arbitrary
+finite multiplicity.
+
+\begin{theorem}[A zero forces localized energy]\label{thm:lower}
+Fix \(0<\sigma<1\), and let \(\rho=\beta+i\gamma\) be a nontrivial
+zero of \(\zeta\) with \(r=\beta-\sigma>0\).
+There are constants \(c_{\sigma,\rho}>0\) and
+\(N_0=N_0(\sigma,\rho)\) such that, simultaneously for every
+integer \(N\ge N_0\) and every real \(H\ge|\gamma|+32\),
+\begin{equation}\label{eq:quant}
+ \I_{\sigma,H}(N)\ge
+ c_{\sigma,\rho}
+ N^{\,2r-\frac{8}{\log5}
+                  \log\left(1+\frac{2r}{H-|\gamma|}\right)}.
+\end{equation}
+Neither the constant nor \(N_0\) depends on \(H\).
+Consequently, for every function \(H(N)\to\infty\),
+\begin{equation}\label{eq:zerolower}
+ \I_{\sigma,H(N)}(N)\ge N^{2r-o(1)}.
+\end{equation}
+Monotonicity and a subpower upper bound for \(H\) are unnecessary for
+this lower bound.
+\end{theorem}
+
+The loss in the exponent in \eqref{eq:quant} is at most
+\[
+ \frac{16r}{(\log5)(H-|\gamma|)}.
+\]
+The numerical constants are chosen for a transparent uniform
+proof; optimality is not asserted.
+
+\begin{theorem}[Exact growth exponent]\label{thm:growth}
+Fix \(0<\sigma<1\). For every function \(H:\N\to(0,\infty)\) satisfying
+\[
+ H(N)\longrightarrow\infty,
+ \qquad \frac{\log H(N)}{\log N}\longrightarrow0,
+\]
+the following limit exists:
+\begin{equation}\label{eq:growth}
+ \lim_{N\to\infty}
+ \frac{\log(1+\I_{\sigma,H(N)}(N))}{\log N}
+ =2\max\{\beta_*-\sigma,0\}.
+\end{equation}
+\end{theorem}
+
+In particular, if \(0<\sigma<1/2\), the theorem gives the unconditional
+lower bound
+\begin{equation}\label{eq:unconditional}
+ \I_{\sigma,H(N)}(N)\ge N^{\,1-2\sigma-o(1)}.
+\end{equation}
+Thus the statement has content without supposing that a zero lies off
+the critical line. At \(\sigma=1/2\) it gives the exponent \(2\beta_*-1\).
+It does not determine whether this exponent is zero.
+
+\subsection{What is classical and what is proved here}
+The relation between cancellation in
+\(M(x)=\sum_{n\le x}\mu(n)\) and zero-free half-planes is classical.
+Soundararajan \cite[Introduction, equation (1)]{Sound} recalls
+Littlewood's implication
+\[
+ \mathrm{RH}\ \Longrightarrow\
+ M(x)=O_\varepsilon(x^{1/2+\varepsilon})
+\]
+and its converse, and proves a substantially stronger conditional
+upper bound in his Theorem 1. We use the analogous elementary consequence
+of the half-plane \(\Rea s>\beta_*\), with a proof in Section~\ref{sec:upper}.
+No improvement to the classical Mertens upper-bound mechanism is claimed.
+
+The closest comparison concerning subsequences is Wei--Wu
+\cite[Theorem 1.5 and Proposition 1.8]{WW}. Write
+\(\phi(s)=(s-1)\zeta(s)/s^2\). Their criterion uses bounded
+full-line Hardy norms of \(\phi(s)D_N(s)\), together with convergence
+of \(\zeta(s)D_N(s)\) to \(1\) in \(\Rea s>1\).
+Proposition 1.8 explicitly allows a bounded subsequence for the sharp
+M\"obius polynomials. Accordingly, the use of a subsequence as such is
+not a new idea here.
+Theorem~\ref{thm:lower} instead estimates the \emph{unweighted finite-window
+norm} of the prescribed polynomial \eqref{eq:def}, with an explicit
+power of \(N\), at every sufficiently large cutoff. Its dependence on
+the window gives the exact limit in Theorem~\ref{thm:growth}.
+
+Bondarenko--Heap--Seip \cite[Theorems 1 and 2]{BHS} study norms defined
+by first taking the infinite-height mean of a fixed Dirichlet
+polynomial. In particular, at exponent \(2\) that mean is the sum of
+the squared coefficients. Their order of limits differs from
+\eqref{eq:growth}, in which the polynomial length and a prescribed
+subpower height vary together. The infinite-height identity alone
+does not justify interchanging these limits.
+
+The specific estimate proved below is the quantitative
+localization statement, not a claim of priority for reciprocal-series
+zero detection, for the classical Mertens equivalence, or for
+subsequence criteria in general. The primary comparisons just stated
+do not contain \eqref{eq:quant} as a theorem; no exhaustive priority
+claim is made.
+
+\section{A causal identity for the sharp truncation}\label{sec:causal}
+We use the Fourier convention
+\[
+ \widehat f(t)=\int_\R f(u)e^{-itu}\,du,\qquad
+ f(u)=\frac1{2\pi}\int_\R\widehat f(t)e^{itu}\,dt,
+\]
+whenever these integrals are justified. For a function supported on
+\([0,\infty)\), its Laplace transform is
+\(\int_0^\infty f(u)e^{-zu}\,du\).
+
+Fix \(\sigma,\rho,r,\gamma\) as in Theorem~\ref{thm:lower}, and set
+\begin{equation}\label{eq:parameters}
+ \alpha=\rho-\sigma=r+i\gamma,\qquad
+ a=1+r,\qquad c=\rho-1.
+\end{equation}
+Here \(0<r<1\) and \(c\ne0\), since \(1\) is a pole of \(\zeta\).
+Introduce the fixed rational function and its holomorphic product
+\begin{equation}\label{eq:base}
+ R_0(z)=\frac{z+\sigma-1}
+              {(z-\alpha)(z+1-i\gamma)^4},
+ \qquad F_0(z)=\zeta(\sigma+z)R_0(z).
+\end{equation}
+The factor \(z+\sigma-1\) cancels the pole of \(\zeta(\sigma+z)\);
+the zero at \(\rho\) cancels \(z-\alpha\).
+Thus \(F_0\) is holomorphic on a neighborhood of the closed right
+half-plane, regardless of the multiplicity of \(\rho\).
+
+The elementary growth estimate needed here follows from
+\begin{equation}\label{eq:euler}
+ \zeta(s)=\frac{s}{s-1}
+              -s\int_1^\infty \{x\}x^{-s-1}\,dx
+ \qquad(\Rea s>0,\ s\ne1).
+\end{equation}
+For \(\Rea s>1\) this is integration by parts against \(\lfloor x\rfloor\);
+absolute convergence of the last integral continues the identity to
+\(\Rea s>0\). This is also a form of the standard Euler summation
+formula; see \cite[\S25.2]{DLMF}.
+In particular, on the fixed line \(\Rea s=\sigma\),
+\(\zeta(\sigma+it)=O_\sigma(1+|t|)\).
+It follows that
+\begin{equation}\label{eq:baseL}
+ F_0(it)=O_{\sigma,\rho}((1+|t|)^{-3})
+ \quad\hbox{outside a fixed compact interval},\qquad
+ F_0(i\,\cdot)\in L^1(\R)\cap L^2(\R).
+\end{equation}
+For \(b>1\) and an integer \(k\ge1\), define
+\begin{equation}\label{eq:filter}
+ R_{b,k}(z)=R_0(z)
+       \left(\frac{b}{z+b-i\gamma}\right)^k,\qquad
+ F_{b,k}(z)=\zeta(\sigma+z)R_{b,k}(z).
+\end{equation}
+On \(\Rea z\ge0\) the added factor has modulus at most \(1\). Hence
+\begin{equation}\label{eq:Ldom}
+ |F_{b,k}(it)|\le |F_0(it)|,\qquad
+ \norm{F_{b,k}(i\,\cdot)}_2\le\norm{F_0(i\,\cdot)}_2.
+\end{equation}
+
+\begin{lemma}[Finite convolution identity]\label{lem:convolution}
+Let \(q_{b,k}\) be the causal inverse Laplace transform of \(R_{b,k}\),
+inverted on a vertical line \(\Rea z=d>1-\sigma\).
+For \(L=\log N\),
+\begin{equation}\label{eq:convolution}
+ q_{b,k}(L)
+ =\frac1{2\pi}\int_\R
+       F_{b,k}(it)e^{itL}A_{N,\sigma}(t)\,dt .
+\end{equation}
+The integral is absolutely convergent.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ \varphi_{b,k}(u)=\frac1{2\pi}\int_\R F_{b,k}(it)e^{itu}\,dt .
+\]
+The integral is absolutely convergent by \eqref{eq:Ldom}.
+Moving its contour to \(\Rea z=R>0\) gives the same integral with
+\(F_{b,k}(R+it)e^{(R+it)u}\).
+The horizontal integrals vanish: for fixed \(R\),
+\eqref{eq:euler} gives polynomial growth for \(\zeta\), while the
+fourth-order stable denominator in \(R_0\) supplies integrable decay.
+For large \(R\), absolute convergence of the zeta series and the
+rational factors give
+\[
+ \int_\R |F_{b,k}(R+it)|\,dt
+ \le \int_\R |F_0(R+it)|\,dt
+ \ll_{\sigma,\rho}(R+1)^{-3}.
+\]
+Letting \(R\to\infty\) shows that
+\(\varphi_{b,k}(u)=0\) for \(u\le0\), including the endpoint \(0\).
+
+The line \(\Rea z=d>1-\sigma\) is to the right of
+\(\alpha\), because \(r=\beta-\sigma<1-\sigma\).
+On this line both the rational inversion integral and the zeta
+Dirichlet series are absolutely convergent. Interchanging them yields
+\begin{equation}\label{eq:phi}
+ \varphi_{b,k}(u)=
+       \sum_{m\le e^u}m^{-\sigma}q_{b,k}(u-\log m).
+\end{equation}
+The rational inverse is zero on \(u<0\). It is also zero at \(0\):
+this follows either by moving the rational inversion contour to the
+right or from the explicit expression below.
+Thus the endpoint in \eqref{eq:phi} causes no half-weight.
+Now multiply \eqref{eq:phi}, at \(u=L-\log n\), by
+\(\mu(n)n^{-\sigma}\), and sum over \(n\le N\). All sums are finite:
+\[
+ \sum_{n\le N}\mu(n)n^{-\sigma}\varphi_{b,k}(L-\log n)
+ =\sum_{j\le N}j^{-\sigma}q_{b,k}(L-\log j)
+                       \sum_{n\mid j}\mu(n)
+ =q_{b,k}(L).
+\]
+Inserting the Fourier definition of \(\varphi_{b,k}\) gives
+\eqref{eq:convolution}. Finally,
+\(|A_{N,\sigma}(t)|\le\sum_{n\le N}n^{-\sigma}\) and
+\eqref{eq:Ldom} justify absolute convergence.
+\end{proof}
+
+\begin{remark}
+The inversion line for \(R_{b,k}\) must lie to the right of
+its pole at \(\alpha\). That pole is absent from \(F_{b,k}\), because
+it was canceled by the selected zeta zero.
+The identity uses only the finite relation
+\(\sum_{d\mid n}\mu(d)=\mathbf{1}_{\{n=1\}}\).
+In particular, no series for \(1/\zeta\) is expanded on
+\(\Rea s=\sigma\).
+\end{remark}
+
+\section{The response and the uniform lower bound}\label{sec:lower}
+\begin{lemma}[Explicit response]\label{lem:response}
+For \(u\ge0\), the causal inverse of \(R_0\) is
+\begin{equation}\label{eq:q0}
+ q_0(u)=c\,a^{-4}e^{\alpha u}+e^{(-1+i\gamma)u}P_3(u),
+ \quad
+ P_3(u)=\frac{u^3}{6}
+        -c\,a^{-4}\sum_{j=0}^{3}\frac{(au)^j}{j!}.
+\end{equation}
+Define
+\[
+ \mathcal P(k,x)=\frac1{\Gamma(k)}
+                     \int_0^x e^{-v}v^{k-1}\,dv .
+\]
+For \(b>1\), \(k\ge1\), and \(L\ge0\),
+\begin{align}
+ q_{b,k}(L)
+ &=c\,a^{-4}e^{\alpha L}
+       \left(\frac b{b+r}\right)^k
+       \mathcal P(k,(b+r)L)+E_{b,k}(L), \label{eq:response}\\
+ |E_{b,k}(L)|
+ &\le C_{\sigma,\rho}(1+L^3)e^{-L}
+                       \left(\frac b{b-1}\right)^k. \label{eq:error}
+\end{align}
+The constant in \eqref{eq:error} is independent of \(b,k,L\).
+\end{lemma}
+
+\begin{proof}
+The decomposition \(z+\sigma-1=(z-\alpha)+c\) gives
+\[
+ q_0(u)=e^{(-1+i\gamma)u}\frac{u^3}{6}
+   +\frac{c\,e^{\alpha u}}6\int_0^u e^{-av}v^3\,dv .
+\]
+Since
+\(\frac16\int_0^u e^{-av}v^3\,dv
+ =a^{-4}(1-e^{-au}\sum_{j=0}^3(au)^j/j!)\),
+this is \eqref{eq:q0}. It also gives \(q_0(0)=0\).
+The added factor in \eqref{eq:filter} has causal inverse
+\[
+ h_{b,k}(v)=
+ \frac{b^k}{\Gamma(k)}v^{k-1}e^{(-b+i\gamma)v}
+ \mathbf{1}_{\{v\ge0\}}.
+\]
+Thus \(q_{b,k}=q_0*h_{b,k}\).
+Convolving the first term of \eqref{eq:q0} gives the first term
+of \eqref{eq:response}, because
+\(\alpha-i\gamma=r\) is real.
+For the other term, \(|P_3(L-v)|\le C_{\sigma,\rho}(1+L^3)\)
+on \(0\le v\le L\). Extending the positive integral to infinity gives
+\[
+ |E_{b,k}(L)|
+ \le C_{\sigma,\rho}(1+L^3)e^{-L}
+      \frac{b^k}{\Gamma(k)}
+      \int_0^\infty v^{k-1}e^{-(b-1)v}\,dv,
+\]
+which is \eqref{eq:error}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+For \(N\ge3\), set
+\begin{equation}\label{eq:choice}
+ L=\log N,\qquad
+ \kappa=\frac4{\log5},\qquad
+ b=\frac{H-|\gamma|}{2},\qquad
+ k=\lceil\kappa L\rceil .
+\end{equation}
+Our hypotheses give \(b\ge16\), \(L\ge1\), and
+\(k/L\le\kappa+1<7/2\).
+The gamma distribution with shape \(k\) and rate \(b+r\) has mean
+\(k/(b+r)\). Markov's inequality therefore gives
+\begin{equation}\label{eq:gammaCDF}
+ \mathcal P(k,(b+r)L)\ge
+ 1-\frac{k}{(b+r)L}\ge 1-\frac7{32}=\frac{25}{32}>\frac34 .
+\end{equation}
+The magnitude of the untruncated first term in \eqref{eq:response} is
+\[
+ B_{b,k}(L)=|c|a^{-4}e^{rL}
+                       \left(\frac b{b+r}\right)^k.
+\]
+Dividing \eqref{eq:error} by \(B_{b,k}(L)\) gives
+\[
+ \frac{|E_{b,k}(L)|}{B_{b,k}(L)}
+ \le C'_{\sigma,\rho}(1+L^3)
+   \exp\!\left(-aL+k\log\frac{b+r}{b-1}\right).
+\]
+Since
+\[
+ \log\frac{b+r}{b-1}
+ =\log\!\left(1+\frac{a}{b-1}\right)
+ \le \frac{a}{b-1},
+ \qquad
+ \frac{k}{(b-1)L}\le\frac7{30}<\frac14,
+\]
+this ratio is at most
+\(C'_{\sigma,\rho}(1+L^3)e^{-3aL/4}\).
+Consequently, for all sufficiently large \(N\), uniformly in \(b\ge16\),
+\begin{equation}\label{eq:responseLower}
+ |q_{b,k}(L)|\ge
+ \frac{|c|}{2a^4}N^r
+                       \left(\frac b{b+r}\right)^k.
+\end{equation}
+On \(|t|>H\), we have
+\(|t-\gamma|\ge H-|\gamma|=2b\). Hence the new factor in
+\eqref{eq:filter} has modulus at most \(5^{-k/2}\le N^{-2}\).
+Also
+\(\sum_{n\le N}n^{-\sigma}\le N^{1-\sigma}/(1-\sigma)\).
+The discarded part of \eqref{eq:convolution} is bounded by
+\begin{equation}\label{eq:tail}
+ \frac1{2\pi}\int_{|t|>H}
+             |F_{b,k}(it)A_{N,\sigma}(t)|\,dt
+ \le\frac{\norm{F_0(i\,\cdot)}_1}{2\pi(1-\sigma)}
+                         N^{-1-\sigma}.
+\end{equation}
+This bound, too, is uniform in \(H\).
+To compare it with \eqref{eq:responseLower}, observe that
+\begin{equation}\label{eq:mainUniform}
+ N^r\left(\frac b{b+r}\right)^k
+ \ge \exp\!\left(rL-\frac{kr}{b}\right)
+ \ge N^{25r/32}.
+\end{equation}
+Increasing the same threshold \(N_0(\sigma,\rho)\) if necessary,
+the tail is at most one half of the right side of
+\eqref{eq:responseLower}.
+
+On the retained interval, Cauchy--Schwarz and \eqref{eq:Ldom} give
+\[
+ \left|\frac1{2\pi}\int_{-H}^H
+ F_{b,k}(it)e^{itL}A_{N,\sigma}(t)\,dt\right|
+ \le \frac{\norm{F_0(i\,\cdot)}_2}{2\pi}
+                              \I_{\sigma,H}(N)^{1/2}.
+\]
+Combining this with \eqref{eq:convolution}--\eqref{eq:tail} yields
+\begin{equation}\label{eq:prequant}
+ \I_{\sigma,H}(N)\ge
+ \frac{\pi^2|c|^2}{4a^8\norm{F_0(i\,\cdot)}_2^2}
+ N^{2r}\left(\frac b{b+r}\right)^{2k}.
+\end{equation}
+The norm in the denominator is positive because \(F_0\) is not
+identically zero.
+Finally \(k\le\kappa L+1\), \(0<r<1\), and \(b\ge16\), so
+\[
+ \left(\frac b{b+r}\right)^{2k}
+ \ge \left(\frac{16}{17}\right)^2
+       N^{-2\kappa\log(1+r/b)}.
+\]
+Substitution into \eqref{eq:prequant} proves \eqref{eq:quant},
+including a positive constant independent of \(H\).
+If \(H(N)\to\infty\), the exponent loss tends to zero, proving
+\eqref{eq:zerolower}.
+\end{proof}
+
+\section{The classical upper bound, with its growth hypothesis checked}
+\label{sec:upper}
+The upper bound must control the reciprocal zeta function on a
+vertical contour. Holomorphy alone is insufficient for that step.
+We include the necessary growth argument.
+
+\begin{lemma}\label{lem:Mertens}
+For every \(\varepsilon>0\),
+\begin{equation}\label{eq:M}
+ M(x)=\sum_{n\le x}\mu(n)
+       =O_\varepsilon(x^{\beta_*+\varepsilon}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(\beta_*=1\), the assertion follows from \(|M(x)|\le x\).
+Suppose \(\beta_*<1\). Choose
+\(\beta_*<a_0<a<\sigma_0<1\), and define
+\[
+ f(s)=\frac{s-1}{s+1}\zeta(s).
+\]
+This function is holomorphic and nonzero in the simply connected
+half-plane \(\Rea s>\beta_*\), with \(f(1)=1/2\).
+Let \(g=\log f\) be the holomorphic logarithm agreeing, in \(\Rea s>1\),
+with the Euler-product logarithm of \(\zeta\) plus
+\(\log(s-1)-\log(s+1)\).
+Absolute Euler-product convergence gives \(g(2+it)=O(1)\).
+Formula \eqref{eq:euler}, with the pole canceled in \(f\), bounds
+\(|f|\) polynomially on every fixed vertical strip in \(\Rea s>0\).
+
+Apply the Borel--Carath\'eodory inequality to disks centered at \(2+it\),
+with outer radius \(2-a_0\) and inner radius \(2-a\).
+The real part of \(g\) on the outer disk is bounded above by
+\(O(\log(2+|t|))\),
+and the value at its center is bounded. Thus
+\begin{equation}\label{eq:logcrude}
+ |g(u+it)|\ll_{a_0,a}\log(2+|t|),
+ \qquad a\le u\le2.
+\end{equation}
+Fix \(t_0\), put \(T_0=2+|t_0|\), and apply the three-lines theorem
+to
+\[
+ g(s)\exp((s-it_0)^2/T_0^2)
+ \qquad (a\le\Rea s\le2).
+\]
+The Gaussian factor gives boundary suprema
+\(O(\log T_0)\) on \(\Rea s=a\) and \(O(1)\) on \(\Rea s=2\);
+it also ensures boundedness throughout the strip.
+At \(u+it_0\), \(\sigma_0\le u\le2\), we obtain
+\[
+ |g(u+it_0)|\ll(\log T_0)^\lambda,\qquad
+ \lambda=\frac{2-\sigma_0}{2-a}<1.
+\]
+Since \(1/\zeta(s)=(s-1)(s+1)^{-1}e^{-g(s)}\), for every \(\delta>0\),
+\begin{equation}\label{eq:reciprocal}
+ \frac1{\zeta(u+it)}
+     \ll_{\sigma_0,\delta}(1+|t|)^\delta,\qquad u\ge\sigma_0.
+\end{equation}
+For \(u\ge2\) the same bound follows directly from the Euler product.
+At \(s=1\) the reciprocal is interpreted by its removable zero.
+
+Take a half-integer \(x\ge3\),
+\(c_x=1+1/\log x\), and \(T=x^2\). Truncated Perron inversion gives
+\begin{equation}\label{eq:perron}
+ M(x)=\frac1{2\pi i}
+       \int_{c_x-iT}^{c_x+iT}\frac{x^s}{s\zeta(s)}\,ds
+       +O\!\left(\frac{x\log^2x}{T}\right).
+\end{equation}
+The error requires only \(|\mu(n)|\le1\).
+Indeed the elementary Perron kernel has error bounded by
+\[
+ (x/n)^{c_x}
+       \min\{1,(T|\log(x/n)|)^{-1}\}
+\]
+for \(n\ne x\).
+For \(x/2<n<2x\), use
+\(|\log(x/n)|\gg |x-n|/x\) and \(|x-n|\ge1/2\);
+the resulting harmonic sum is \(O(x\log x/T)\).
+Outside this range, absolute summation of \(n^{-c_x}\) gives the
+stated error, even with one logarithm to spare.
+Shift the contour in \eqref{eq:perron} to \(\Rea s=\sigma_0\).
+There are no poles in the rectangle. Bound \eqref{eq:reciprocal}
+gives a vertical contribution
+\(O_\delta(x^{\sigma_0}T^\delta\log T)\) and horizontal contributions
+\(O_\delta(xT^{\delta-1})\).
+Choose \(\sigma_0-\beta_*\) and \(\delta\) sufficiently small relative
+to \(\varepsilon\); the factor \(\log T\) is absorbed by the remaining
+power. This proves \eqref{eq:M} at half-integers and hence at every
+real \(x\), since \(M\) is constant between consecutive integers.
+\end{proof}
+
+\begin{corollary}\label{cor:upper}
+For fixed \(0<\sigma<1\) and every \(\varepsilon>0\),
+\[
+ |A_{N,\sigma}(t)|
+ \ll_{\sigma,\varepsilon}
+ (1+|t|)N^{\max\{\beta_*-\sigma,0\}+\varepsilon}
+ \qquad(t\in\R).
+\]
+\end{corollary}
+
+\begin{proof}
+Partial summation gives the exact formula
+\[
+ A_{N,\sigma}(t)
+ =M(N)N^{-\sigma-it}
+   +(\sigma+it)\int_1^N M(x)x^{-\sigma-it-1}\,dx .
+\]
+Apply Lemma~\ref{lem:Mertens} with an exponent loss smaller than
+\(\varepsilon\).
+If \(\beta_*<\sigma\), choose that loss smaller than
+\(\sigma-\beta_*\), so the integral is bounded.
+If \(\beta_*\ge\sigma\), integration of
+\(x^{\beta_*+\eta-\sigma-1}\), with \(0<\eta<\varepsilon\),
+gives the displayed bound. This also covers \(\beta_*=\sigma\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+By Corollary~\ref{cor:upper},
+\[
+ \I_{\sigma,H}(N)
+ \ll_{\sigma,\varepsilon}
+ H(1+H)^2N^{2\max\{\beta_*-\sigma,0\}+2\varepsilon}.
+\]
+The subpower assumption on \(H\) gives
+\[
+ \limsup_{N\to\infty}
+ \frac{\log(1+\I_{\sigma,H(N)}(N))}{\log N}
+ \le 2\max\{\beta_*-\sigma,0\}.
+\]
+If \(\beta_*\le\sigma\), the nonnegativity of the logarithm supplies
+the matching lower bound.
+If \(\beta_*>\sigma\), fix any zero \(\rho\) with
+\(\Rea\rho>\sigma\).
+Since \(H(N)\to\infty\), Theorem~\ref{thm:lower} applies at all
+sufficiently large \(N\) and gives the lower limit
+at least \(2(\Rea\rho-\sigma)\).
+Take the supremum over these fixed zeros. Their heights may be
+arbitrarily large: the cutoff threshold may change when the selected
+zero changes, which is harmless for each lower limit.
+This proves \eqref{eq:growth}. No uniformity in zero height and no
+interchange of a zero supremum with a finite-\(N\) estimate is used.
+\end{proof}
+
+\section{Consequences and exact scope}
+\begin{corollary}[A prescribed moving window]\label{cor:subsequence}
+Fix \(0<\sigma<1\) and a function \(H\) satisfying the hypotheses of
+Theorem~\ref{thm:growth}. The following conditions are equivalent:
+\begin{enumerate}
+ \item \(\zeta\) has no zeros in the half-plane \(\Rea s>\sigma\).
+ \item \(\I_{\sigma,H(N)}(N)=N^{o(1)}\) in the sense that
+       \(\log(1+\I_{\sigma,H(N)}(N))/\log N\to0\).
+ \item There is one strictly increasing sequence of integer cutoffs \(N_j\)
+       on which that logarithmic ratio tends to zero.
+\end{enumerate}
+At \(\sigma=1/2\), these are equivalent to RH.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:growth} the full limit is
+\(2\max\{\beta_*-\sigma,0\}\), and every unbounded subsequence has
+the same limit. Its vanishing is equivalent to \(\beta_*\le\sigma\).
+The assertion at \(1/2\) uses the usual functional-equation symmetry.
+\end{proof}
+
+The quantifier \emph{one sequence} in the third condition is literal:
+for each fixed \(\varepsilon>0\), its energies are at most
+\(N_j^\varepsilon\) eventually. A different finite choice of a cutoff
+for each \(\varepsilon\) does not suffice.
+The corollary is a consequence of the proved growth law; no estimate
+verifying any of its conditions is supplied.
+
+At the critical line there is also the exact finite identity
+\begin{align}
+ \I_{1/2,H}(N)
+ &=2H\sum_{n\le N}\frac{\mu(n)^2}{n}+C_H(N),\label{eq:quadratic}\\
+ C_H(N)
+ &=4\sum_{m<n\le N}
+   \frac{\mu(m)\mu(n)}{\sqrt{mn}}\,
+   \frac{\sin(H\log(n/m))}{\log(n/m)}.\nonumber
+\end{align}
+Indeed each pair of conjugate off-diagonal terms contributes
+\(4\sin(H\log(n/m))/\log(n/m)\).
+For a subpower height, the diagonal is
+\(O(H\log N)=N^{o(1)}\).
+Since the full energy is nonnegative,
+\[
+ [C_H(N)]_+\le \I_{1/2,H}(N)
+      \le 2H\sum_{n\le N}\frac{\mu(n)^2}{n}+[C_H(N)]_+ .
+\]
+Thus Corollary~\ref{cor:subsequence} can be restated using the positive
+part of the \emph{complete signed off-diagonal sum}.
+Taking positive parts term by term would be a different, stronger
+condition. Identity \eqref{eq:quadratic} is an elementary expansion,
+not a separate novelty claim.
+
+The essential feature of Theorem~\ref{thm:lower} is that
+the filter depends on \(N\) and \(H\), while its boundary \(L^2\) norm
+is bounded by one fixed norm. Its response retains a fixed zeta zero
+and its omitted frequency tail is \(O(N^{-1-\sigma})\).
+A fixed filter followed by an uncontrolled tail estimate would not
+establish the same quantifiers.
+The argument proves neither cancellation of the signed sum in
+\eqref{eq:quadratic} nor a new numerical zero-free region.
+
+\section*{Source access and AI assistance}
+The comparisons use the full author or publisher texts listed below:
+Soundararajan's version~2 preprint; the author PDF of Wei--Wu;
+Bondarenko--Heap--Seip's version~3 preprint; and the cited DLMF sections.
+Littlewood's historical result is attributed through Soundararajan;
+the original 1912 article was not consulted. No inaccessible source
+is an unproved premise in the argument above, because the upper-bound
+implication is proved in Section~\ref{sec:upper}.
+
+This manuscript was reconstructed and drafted with OpenAI's ChatGPT,
+including AI-assisted primary-source comparison, mathematical
+derivation, and parallel adversarial reviews of the proofs.
+Those reviews do not constitute independent human refereeing or
+formal proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{BHS}
+A. Bondarenko, W. Heap, and K. Seip,
+\emph{An inequality of Hardy--Littlewood type for Dirichlet polynomials},
+J. Number Theory \textbf{150} (2015), 191--205.
+\href{https://doi.org/10.1016/j.jnt.2014.11.015}{doi:10.1016/j.jnt.2014.11.015}.
+Author text: \url{https://arxiv.org/pdf/1405.6516}
+(version 3, 9 January 2015).
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\S25.2, Definition and Expansions;
+\S25.4, Reflection Formulas;
+\S25.10, Zeros.
+\url{https://dlmf.nist.gov/25.2},
+\url{https://dlmf.nist.gov/25.4},
+\url{https://dlmf.nist.gov/25.10}.
+Accessed 2 December 2026.
+
+\bibitem{Sound}
+K. Soundararajan,
+\emph{Partial sums of the M\"obius function},
+J. reine angew. Math. \textbf{631} (2009), 141--152.
+\href{https://doi.org/10.1515/CRELLE.2009.044}{doi:10.1515/CRELLE.2009.044}.
+Author text: \url{https://arxiv.org/pdf/0705.0723}
+(version 2, 13 February 2008).
+
+\bibitem{WW}
+F. Wei and D. Wu,
+\emph{A characterization of the zero-free region of the Riemann
+zeta function and its applications},
+Exposition. Math. \textbf{40} (2022), no.~4, 961--993.
+\href{https://doi.org/10.1016/j.exmath.2022.07.004}{doi:10.1016/j.exmath.2022.07.004}.
+Author text: \url{https://bimsa.net/doc/publication/1424.pdf}.
+\end{thebibliography}
+\end{document}
