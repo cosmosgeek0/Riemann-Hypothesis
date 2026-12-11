@@ -1,5 +1,17 @@
 # Riemann Hypothesis
 
+**Product and ratio kernels.** A Möbius dilation of the centered product kernel converges to a sine kernel and gives injectivity for the specified operator. The RH-equivalent ratio-kernel question has different hypotheses. [Read the PDF](product_ratio_kernels.pdf) · [LaTeX](product_ratio_kernels.tex).
+
+**Hankel inequalities for xi and the limits of finite tests.** The paper states the normalization and finite-height inputs for the size-two inequality and gives an explicit polynomial control. [Read the PDF](xi_heat_hankel.pdf) · [LaTeX](xi_heat_hankel.tex).
+
+**A generalized-prime counting example.** A continuous prime model has a counting function of the form x + O(1) and an explicit zeta zero at 3/4. [Read the PDF](continuous_prime_model.pdf) · [LaTeX](continuous_prime_model.tex).
+
+**Eisenstein coefficients and residue-character averages.** Two worked calculations detail the normalization and shared-sign averages. [Read the PDF](eisenstein_coefficients.pdf) · [LaTeX](eisenstein_coefficients.tex).
+
+**Harmonic crossings and local energy.** The paper gives a bounded-coefficient example and the hypotheses behind the energy comparisons. [Read the PDF](profinite_energy_crossings.pdf) · [LaTeX](profinite_energy_crossings.tex).
+
+**Theta closure and finite certificates.** The proof distinguishes the analytic closure statement from the finite matrix test and its numerical verification. [Read the PDF](theta_closure_finite_certificate.pdf) · [LaTeX](theta_closure_finite_certificate.tex).
+
 **Localized mean-square growth of Möbius Dirichlet polynomials.** The paper relates the growth of a finite-window mean square to the supremum of the real parts of the nontrivial zeta zeros. Its lower estimate holds at every sufficiently large cutoff, with an explicit dependence on the observation window. Determining whether the supremum is one half remains open within this argument. The paper includes the proof and a comparison with earlier full-line criteria.
 
 [Manuscript](mobius_local_energy.pdf) · [Editable LaTeX](mobius_local_energy.tex)

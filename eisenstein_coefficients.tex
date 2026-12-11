@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,longtable,array,graphicx,xcolor}
+\usepackage{fancyvrb,upquote}
+\usepackage{xurl,hyperref}
+\definecolor{linkblue}{RGB}{26,64,108}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfkeywords={metaplectic theta representation, Eisenstein integers, Gauss sums, Jacobi sums, cubic character mean},pdftitle={Normalized sextic theta coefficients and a diagonal obstruction for Eisenstein character means}}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{0.2em}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTpre}{0.5em}\setlength{\LTpost}{0.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\newcommand{\passthrough}[1]{#1}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{224D}{\ensuremath{\asymp}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{202F}{\,}
+\allowdisplaybreaks[2]
+\title{Normalized sextic theta coefficients and a diagonal obstruction for Eisenstein character means}
+\author{\texttt{admin@cosmosgeek.org}\\[2pt]\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two worked deductions in the Eisenstein field are presented with independent notation. First, a good-place spherical coefficient on a sixfold cover of $\mathrm{GL}_5$ is paired with a quadratic Gauss sum and a multiplicative Jacobi weight to recover the ideal Möbius function. We use the cited recurrence in Gao\textquotesingle s normalization, including the Weyl phase, support and CRT signs. Second, shared random signs yield an elementary diagonal obstruction for a specified mixed-character positive mean. The precise exponent threshold and exact finite fixtures are supplied. Neither a global Fourier coefficient realization nor a new large-sieve theorem is claimed.
+\end{abstract}
+\noindent\textbf{Keywords.} metaplectic theta representation, Eisenstein integers, Gauss sums, Jacobi sums, cubic character mean.
+
+\section{Part I. Normalized sextic theta coefficients}\label{part-i.-normalized-sextic-theta-coefficients}
+
+\subsection{1. Disposition and repairs}\label{disposition-and-repairs}
+
+\textbf{Retain as a worked deduction from published formulas, with no novelty or priority claim.} The result is an exact identity between normalized spherical coefficients at good places, Jacobi prime weights, and an imprimitive quadratic Gauss sum. It is independent of RH. It is not a formula for a complete global Fourier coefficient with its other factors omitted.
+
+This section supersedes the sextic section of the 2 December private appendix in three respects:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The spherical compact-group splitting must agree with the specified torus section on units. This condition is now explicit and can be arranged in the tame model, as explained below.
+\item
+  Arithmetic Gauss sums use the local components of \textbf{one fixed global additive character}. Unrelated choices of local characters cannot be substituted without tracking their changes.
+\item
+  The previously unconditional statement transporting the answer to Cai's literal section was too strong. The displayed torus cochain calculation is correct, but does not alone identify the full pinned models and Whittaker normalizations. That transport is now explicitly conditional. The retained identity stays in the specified Gao model.
+\end{enumerate}
+
+The metaplectic representation-theoretic formula is a \textbf{cited theorem}, not a construction reproved here. The specialization, all resulting signs, the finite Gauss--Jacobi algebra and CRT argument are proved below. The separate global Hecke-character interpretation is optional and is not a premise of the identity.
+
+\subsection{2. Exact setting and cited input}\label{exact-setting-and-cited-input}
+
+Put \(F=\mathbb Q(\zeta_6)=\mathbb Q(\omega)\), where \(\omega^2+\omega+1=0\), \(\zeta_6=1+\omega\), and \(\mathcal O=\mathbb Z[\omega]\). Let \(S\) consist of the archimedean place and the finite places above 2 and 3. A good ideal is coprime to \(6\). Its unique primary generator is the element \(m\equiv1\pmod{3\mathcal O}\). To justify this convention, the Minkowski bound is \(2\sqrt3/\pi<2\), so the class number is one; the six units map bijectively to \((\mathcal O/3\mathcal O)^\times\). Primary generators multiply.
+
+At a good place write \(q=N\mathfrak p\), \(|\varpi|=q^{-1}\). Fix the degree-six Brylinski--Deligne cover of GL(5) in Gao's section with \(\eta=1\) and bisector
+
+\[
+D(e_i,e_j)=\begin{cases}2&i=j,\\5&i>j,\\0&i<j.\end{cases}
+\]
+
+Its quadratic form and central lattice are
+
+\[
+Q(y)=2\sum_i y_i^2+5\sum_{i<j}y_i y_j,\quad Q(\alpha_i^\vee)=-1,
+\qquad Y_{Q,6}=\mathbb Z(1,1,1,1,1)+6\mathbb Z^5.
+\]
+
+Indeed \(B_Q(y,e_i)=5\sum_jy_j-y_i\), whose divisibility by six is equivalent to equality of the five coordinates modulo six. Fix the \textbf{scalar-trivial genuine exceptional character}
+
+\[
+\chi\bigl(\epsilon s(zI_5t^6)\bigr)=\epsilon\,\delta_B(t^6)^{1/12}.
+\tag{1}
+\]
+
+Here the fixed embedding of \(\mu_6\) in \(\mathbb C^\times\) is understood. This is well-defined: the section is multiplicative on scalar matrices times sixth powers, since its scalar cocycle exponent is \(Q(1,1,1,1,1)=60\); the scalar commutator exponents are divisible by six; and changing a decomposition only changes a scalar factor of modular character one. On a simple coroot it satisfies \(\chi(h_\alpha(a^6))=|a|\), so it is exceptional. Prescribing only its values on sixth powers would leave an unspecified scalar character and would not determine the following answer.
+
+Use a splitting of \(K=\mathrm{GL}_5(\mathcal O_v)\) satisfying
+
+\[
+s_K(u)=s(u)\quad(u\in T(\mathcal O_v)).
+\tag{2}
+\]
+
+This compatibility is available in the tame setting. Gao §2.5 gives a splitting; equations (5) and (11), with \(\eta=1\), imply agreement on coroot units. On \(T(\mathcal O_v)\) the ratio of this splitting and the torus section is a character, because tame Hilbert symbols of two units are one. The ratio is trivial on the coroot units, so factors through the determinant; twisting the splitting of \(K\) by its inverse determinant character gives (2). This argument concerns the specified model and does not require the unverified Cai transport discussed below.
+
+Let \(\rho_0=(2,1,0,-1,-2)\), \(w[y]=w(y-\rho_0)+\rho_0\), and take the spherical Whittaker function attached by Gao to the free orbit of \(0\) in the exceptional quotient for (1). That orbit has 120 distinct images modulo \(Y_{Q,6}\): its five shifted residues are distinct modulo six, and translating the five-element residue set can preserve it only by the zero translation. Thus Gao's construction applies. Its value at 1 is nonzero; the factor \(c_{\mathrm{gk}}(w_0,\chi)\) in his formula is a product of nonzero factors with positive root heights. Normalize by that value.
+
+For \(\lambda=(1,1,0,0,0)\), define
+
+\[
+\tau_v(a)=\delta_B(\lambda(\varpi^a))^{-1/2}
+\frac{W_v(s(\lambda(\varpi^a)))}{W_v(1)},
+\qquad \delta_B(\lambda(\varpi^a))^{1/2}=q^{-3a}.
+\tag{3}
+\]
+
+\textbf{Cited theorem.} Gao 2021, Proposition 3.6 and its preceding recurrence, give the spherical value in terms of the orbit function \(c\), with \(c(s_0)=1\),
+
+\[
+\frac{c(s_{s_i[y]})}{c(s_y)}
+=\xi^{\langle y-\rho_0,\alpha_i\rangle D(y,\alpha_i^\vee)}
+\frac{q^{\lceil\langle y,\alpha_i\rangle/6\rceil}}
+ {G_{-\langle y-\rho_0,\alpha_i\rangle}}.
+\tag{4}
+\]
+
+The Gauss sums and \(\xi\) are specified next. Proposition 3.6's \textbf{first} formula is valid over a field containing \(\mu_6\). Its simplified lattice formula additionally assumes \(\mu_{12}\). That extra hypothesis fails for \(F\), so the conjugation sign must be checked explicitly, as it is in §3.
+
+\subsection{3. Prime coefficient and complete sign calculation}\label{prime-coefficient-and-complete-sign-calculation}
+
+Fix the Hilbert-symbol orientation \((u,\varpi)_6=\chi_6(u)\), the sixth-power residue character determined by the fixed embedding. Let \(\psi_v\) be the good local component of the canonical global trace additive character, hence of conductor \(\mathcal O_v\). Use self-dual measure of volume one on \(\mathcal O_v\). Define the \textbf{raw} sums
+
+\[
+G_j=\sum_{x\in k_v^\times}\chi_6(x)^j\psi_v^{-1}(x/\varpi),
+\qquad \epsilon_j=G_j/\sqrt q,
+\qquad \xi=\chi_6(-1)\in\{1,-1\}.
+\tag{5}
+\]
+
+Gao's integral Gauss sum is \(G_j/q\); no prefixed minus sign is used here. Orthogonality gives
+
+\[
+|\epsilon_j|=1\ (1\le j\le5),\qquad
+\epsilon_j\epsilon_{6-j}=\chi_6(-1)^j,
+\quad \epsilon_2\epsilon_4=1,\quad \epsilon_3^2=\xi.
+\tag{6}
+\]
+
+For example, expansion of \(|G_j|^2\), followed by \(x=uy\), uses the inner additive sum \(q-1\) at \(u=1\) and \(-1\) otherwise, giving \(q\). Conjugating the sum and replacing \(x\) by \(-x\) yields the product identity in (6).
+
+Apply reflections \((2,1,3,2,4,3)\), in that order, to \(0\). Formula (4) gives the following full record.
+
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2222}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reflection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vector before reflection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gauss index
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ceiling
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exponent of \(\xi\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & \((0,0,0,0,0)\) & 1 & 0 & 0 \\
+1 & \((0,1,-1,0,0)\) & 2 & 0 & −6 \\
+3 & \((2,-1,-1,0,0)\) & 2 & 0 & 4 \\
+2 & \((2,-1,1,-2,0)\) & 3 & 0 & −3 \\
+4 & \((2,2,-2,-2,0)\) & 3 & 0 & 12 \\
+3 & \((2,2,-2,1,-3)\) & 4 & 0 & 4 \\
+\end{longtable}\normalsize
+
+The endpoint is \(y=(2,2,2,-3,-3)\). For \(z=(-2,-2,-2,4,4)\), one has \(y+z=w_0\lambda\), \(D(y,z)=-12\), and \(\chi(s_z)=q^3\). The sign exponents sum to 11. Gao's equation (6), applied to the long-Weyl word \((1,2,3,4,1,2,3,1,2,1)\), gives the conjugation exponents
+
+\[
+(0,-2,-2,-2,-2,-2,-2,0,0,0).
+\]
+
+Their sum is \(-12\), hence their phase is one, including when \(\xi=-1\). The first formula of Proposition 3.6 and (6) therefore give
+
+\[
+\boxed{\tau_v(1)=\frac{\xi q^3}{G_1G_2^2G_3^2G_4}
+=\frac1{\epsilon_1\epsilon_2}.}
+\tag{7}
+\]
+
+A reusable subsidiary consequence is the support and period:
+
+\[
+\tau_v(6b)=q^{3b},\qquad
+\tau_v(6b+1)=q^{3b}(\epsilon_1\epsilon_2)^{-1},\quad b\ge0,
+\tag{8}
+\]
+
+with the other four residue classes zero. Indeed the shifted residues of \(w_0(a\lambda)\) are \((-2,-1,0,a+1,a+2)\), distinct precisely for \(a\equiv0,1\pmod6\). Every ordered set of five distinct residues belongs to the same orbit modulo simultaneous translation. Translation by \(6w_0\lambda\) contributes \(q^3\). The Weyl-conjugation total at \(a\lambda\) is \(-12a^2\), so introduces no extra sign. Restoring (3), raw spherical values have sixth-step multiplier \(q^{-15}\).
+
+\subsection{4. Jacobi cancellation and arithmetic identity}\label{jacobi-cancellation-and-arithmetic-identity}
+
+Define
+
+\[
+J=\sum_{x\in k_v}\chi_6(x)\chi_6^2(1-x),\qquad
+\Omega_F(\mathfrak p)=-\xi J/\sqrt q,
+\tag{9}
+\]
+
+extending the characters by zero at zero and extending \(\Omega_F\) multiplicatively to good ideals. The elementary Gauss--Jacobi identity is
+
+\[
+G_1G_2=JG_3.
+\tag{10}
+\]
+
+To prove it, group the double sum by \(t=x+y\). The \(t=0\) sum vanishes because \(\chi_6^3\) is nontrivial. For \(t\ne0\), substitute \(x=tu,y=t(1-u)\); the remaining two factors are exactly \(J\) and \(G_3\). This proof also shows the additive-character independence of \(J\). Consequently
+
+\[
+\Omega_F(\mathfrak p)=-\xi\epsilon_1\epsilon_2/\epsilon_3,
+\qquad
+\Omega_F(\mathfrak p)\tau_v(1)\overline{\epsilon_3}=-1.
+\tag{11}
+\]
+
+Now fix the canonical global additive character \(\Psi=\Psi_{\mathbb Q}\circ\operatorname{Tr}_{F/\mathbb Q}\), trivial on \(F\), with archimedean component \(e^{2\pi i\operatorname{Tr}(z)}\). Write \(\Psi_S=\prod_{v\in S}\Psi_v\), and for a good primary generator define
+
+\[
+g_3(1,m)=\sum_{x\bmod m}\left(\frac{x}{m}\right)_6^3\Psi_S(x/m),
+\tag{12}
+\]
+
+with zero character on nonunits. At the unit modulus set \(g_3(1,1)=1\), and normalize all multiplicative empty products to one. Here the denominator symbol is the multiplicative ideal symbol, including prime-power multiplicities. At a prime, global triviality identifies the additive factor with \(\psi_v^{-1}(x/m)\), so (12) is the \(G_3\) of (5) when \(\varpi=m\).
+
+Let \(\tau_\lambda^S(m)\) be the product over \(v\notin S\) of the normalized expression (3) evaluated at the \textbf{same field element} \(m\), not at an arbitrary tuple of local uniformizers. Factors away from \(m\) equal one by (2). For coprime good \(m,n\), put
+
+\[
+C_6(m,n)=\left(\frac mn\right)_6\left(\frac nm\right)_6.
+\]
+
+The parametrization \(x=nx_m+mx_n\) in CRT gives
+
+\[
+g_3(1,mn)=C_6(m,n)^3g_3(1,m)g_3(1,n).
+\tag{13}
+\]
+
+Both the additive splitting and the character factors follow directly from this parametrization. The theta factors satisfy the same covariance:
+
+\[
+\tau_\lambda^S(mn)=C_6(m,n)^3\tau_\lambda^S(m)\tau_\lambda^S(n).
+\tag{14}
+\]
+
+Indeed \(Q(\lambda)=9\). At \(v\mid m\), the torus law and right invariance under \(s(\lambda(n))\in s_K(K)\) give a multiplier \((m,n)_{v,6}^{-9}=(n/m)_{v,6}^9\); the analogous factor at \(v\mid n\) is \((m/n)_{v,6}^9\). Their product is \(C_6^9=C_6^3\). This calculation is why (2) and the rational-generator convention are necessary.
+
+Equations (13) and (14) cancel in the pairing containing the \textbf{complex conjugate} of (12). Hence (11) proves the identity for squarefree moduli. For a prime power \(\mathfrak p^a\), \(a\ge2\), the multiplicative character in (12) factors through \(\mathcal O/\mathfrak p\), while the additive character is primitive modulo \(\mathfrak p^a\). Summing over lifts of each residue modulo \(\mathfrak p\) is zero by additive orthogonality. This remains true when that induced multiplicative character is principal. CRT then gives zero for every nonsquarefree modulus. We have proved
+
+\[
+\boxed{\Omega_F((m))\tau_\lambda^S(m)
+\overline{\frac{g_3(1,m)}{\sqrt{N(m)}}}=\mu_F((m))\quad(m\text{ good and primary}).}
+\tag{15}
+\]
+
+The prime-power vanishing is essential: extending only the prime Gauss phases completely multiplicatively would give a different, false statement.
+
+\subsection{5. Optional interpretations and the exact remaining restrictions}\label{optional-interpretations-and-the-exact-remaining-restrictions}
+
+\textbf{Jacobi Hecke character: cited additional interpretation.} Watkins §2.1 records Weil's convention
+
+\[
+J_{(1,2)}(\mathfrak p)=-\sum_{x+y=-1}\chi_6(x)\chi_6^2(y)=-\xi J.
+\]
+
+Thus (9) is its unitary normalization. The cited theorem gives a Hecke character with \((36)\) a sufficient defining ideal, not necessarily the conductor. The direct Jacobi definition fixes the sign; Watkins's minus-normalized Gauss formula is not silently substituted for (5). Weil's original proof was inaccessible in the earlier audit; this additional interpretation was checked in Watkins's explicit statement. Equation (15) only needs the multiplicative ideal weight (9).
+
+\textbf{Cai-section transport: conditional, not an input.} Cai §2.2 has torus bisector with diagonal 2, upper entries 3 and lower entries 2. At the torus-cocycle level,
+
+\[
+\beta(t)=\prod_{i<j}(t_i,t_j)_6^3,\qquad
+\sigma_G=\sigma_C\,\delta\beta,\qquad
+\beta(\lambda(\varpi))=\xi.
+\]
+
+The coboundary convention is \(\delta\beta(t,t')=\beta(t)\beta(t')/\beta(tt')\). This cochain is trivial on scalar matrices times sixth powers. \textbf{If} a full identification of the covers, their pinning, exceptional characters, compact splittings and spherical Whittaker functions transports the sections by precisely this cochain, then \(\tau_C(1)=\xi\tau_G(1)\), and the compensating prime weight is \(\xi\Omega_F(\mathfrak p)\). The torus computation alone does not prove that full identification. In particular \(\beta\) need not be trivial on all simple-coroot lifts; their pinning data must also be tracked. The old appendix omitted this qualification. No unconditional transported formula is preserved here.
+
+\textbf{Global Fourier coefficients: not proved by (15).} Cai Proposition 3.3 gives local uniqueness for \(n=6,r=5,c=2\); Remark 3.4 extends the indicated uniqueness assertion to wild places. His §4.1 describes the generic residual representation in this range. These structural statements do not normalize every global factor. Equation (15) omits no factors by fiat: it is defined only for the normalized product outside \(S\). Restoring the good modular factors gives \(N(m)^{-3}\); a full global coefficient also retains the bad-place and archimedean factors and one compatible global scalar normalization. No estimate for these factors, fixed-vector period identity, Kemarsky realization, or root-number formula is claimed here. Also \(\det\lambda(m)=m^2\), so twisting by \(\Omega_F\circ\det\) would insert the square of the desired ideal weight; no unproved character square root is used.
+
+\subsection{6. Exact replay}\label{exact-replay}
+
+Run \texttt{python3\ replay/sextic\_replay.py\ -\/-out\ sextic\_replay\_results.json} from the transfer root. The script uses only the Python standard library and exact integer/rational arithmetic. Finite sums are represented as reduced polynomials in \(\mathbb Z[X]/\Phi_n(X)\); no numerical tolerance, floating-point approximation or network is involved. The saved run returned \textbf{PASS}.
+
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact inputs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Checked output
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lattice recurrence & The six reflections and ten-reflection Weyl word in §3 & Indices \(1,2,2,3,3,4\); sign sum 11; conjugation total −12; central factor \(q^3\); \(Q(\lambda)=9\) \\
+Central lattice and orbit & All \(6^5\) residue vectors and all 120 permutations & Six scalar residue classes; orbit size 120; support classes 0 and 1; normalized/raw period exponents 3/−15 \\
+Finite Gauss--Jacobi algebra & \(\mathbb F_7,\mathbb F_{13},\mathbb F_{19},\mathbb F_{31},\mathbb F_{25},\mathbb F_{121}\); a primitive multiplicative generator; additive trace character & All Gauss norms, (6), (10), direct Weil sign, and (11) with denominators cleared \\
+Actual Eisenstein CRT, negative phase & \(m=1+3\omega,n=4+3\omega\), norms 7 and 13 & \(C_6=\zeta_6^5\), \(C_6^3=-1\), and (13) exactly \\
+Actual Eisenstein CRT, positive phase & \(m=1+3\omega,n=-5-3\omega\), norms 7 and 19 & \(C_6=\zeta_6^2\), \(C_6^3=1\), and (13) exactly \\
+Imprimitive projection & \((1+3\omega)^2,(1+3\omega)^3,(4+3\omega)^2\) & Gauss sums exactly zero, including the even-exponent principal-character case \\
+\end{longtable}\normalsize
+
+For the Eisenstein fixtures \(m=a+b\omega\) with \(\gcd(b,N(m))=1\), the script identifies \(\mathcal O/(m)\) with \(\mathbb Z/N(m)\) by \(\omega\mapsto-a/b\), and uses \(\operatorname{Tr}(x/m)=(2a-b)x/N(m)\). The sixth-power residue character uses the fixed global root \(\zeta_6=1+\omega\). These are arithmetic checks in the stated number field, not merely rational CRT analogies. The generic finite-field fixtures may use the conjugate primitive sextic character; the proved identities hold for either orientation. The replay verifies finite algebra, not the cited representation-theoretic theorem or global automorphy.
+
+\subsection{7. Source locator and primary-result mapping}\label{source-locator-and-primary-result-mapping}
+
+The original project source is \texttt{01-research-state.txt} (27,829 lines; SHA-256 \nolinkurl{03d3f34c95b8b43c22dcb74de2ac094d719602d0c1a86b28d7cc44f65658b3af}). The 30,490-line continuation \texttt{research-state.txt} has SHA-256 \nolinkurl{3470ae28bd89f8e0fce2618155ab59922a65ea2f3ce6aacea47ff9738a299cea}. In the prior audit these blocks were compared and found identical with an offset of 417 lines:
+
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Subject
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Original
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Continuation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Earlier quartic claim and normalization correction & 1463--1688 & 1880--2105 \\
+Sextic derivation, descent, section issue, projection cost & 2415--2531 & 2832--2948 \\
+Global scalar normalization and Gauss-sign caution & 2728--2745 & 3145--3162 \\
+\end{longtable}\normalsize
+
+The sextic audit explicitly read original 2415--2498 and continuation 1880--2105, 2830--2948, 3140--3163, and 4020--4170. A partly truncated larger extraction is not counted as a complete reading. The preceding preservation check reread the earlier sextic appendix and the relevant saved primary-source passages; it does not claim fresh access to every historical chat or source file. The later MJ104 external RH claim is excluded.
+
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statement retained
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Closest primary result and precise comparison
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Access limitation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(4), (7), (8): coefficient, support, period & F. Gao, \emph{Hecke L-functions and Fourier coefficients of covering Eisenstein series}, Documenta Math. 26 (2021), 465--522, equations (4)--(6), (10)--(11), (19), (21), recurrence preceding Proposition 3.6 and Proposition 3.6 & Publisher PDF/local text read at these passages; theorem cited rather than reproved. The \(\mu_{12}\) restriction of the simplified formula is handled explicitly. \\
+Earlier recurrence formulation & F. Gao, \emph{Distinguished theta representations for certain covering groups}, arXiv:1602.01880v3, Corollary 3.7, equation (8) & Saved author PDF/text read at cited result. \\
+Literal alternative section and structural uniqueness & Y. Cai, \emph{Fourier coefficients for theta representations on covers of general linear groups}, arXiv:1602.06614v2, §2.2, Proposition 3.3, Remark 3.4, §4.1 & Saved author PDF/text read; full pinned-model transport not verified. \\
+(9) and optional Hecke interpretation & M. Watkins, \emph{Jacobi sums and Grössencharacters}, Publications mathématiques de Besançon (2018), 111--122, §2.1 & Author and published versions accessed in prior audit; direct Jacobi definition used. Weil's 1952 original proof inaccessible. \\
+Broad reciprocal-L precedent, not the same coefficient & Gao 2021, Theorem 5.11 / Theorem 1.2 & Read in prior audit; concerns a different induced-Eisenstein construction, not identified with (15). \\
+\end{longtable}\normalsize
+
+Primary source URLs: \href{https://ems.press/content/serial-article-files/26599}{Gao 2021}; \href{https://arxiv.org/pdf/1602.01880}{Gao preprint}; \href{https://arxiv.org/pdf/1602.06614}{Cai}; \href{https://www.numdam.org/article/PMB_2018____111_0.pdf}{Watkins published}; \href{https://magma.maths.usyd.edu.au/~watkins/papers/JacSumMot.pdf}{Watkins author version}. \href{https://doi.org/10.1090/S0002-9947-1952-0051263-0}{Weil 1952} was inaccessible through the attempted original hosts. \href{https://www.numdam.org/article/PMIHES_1984__59__35_0.pdf}{Kazhdan--Patterson 1984} was downloaded but not read in depth; no independent full audit is claimed. \href{https://doi.org/10.1215/S0012-7094-97-09016-5}{Suzuki 1997}, §7.6, was inaccessible and compared only through Gao's attribution; it is not a proof premise here.
+
+The preservation value is the explicit, reusable normalization and correction record. The work does not establish a new theorem beyond a specialization of published metaplectic formulas plus the finite algebra proved here, and is presented as a worked application.
+
+\section{Part II. Shared-coefficient obstruction}\label{part-ii.-shared-coefficient-obstruction}
+
+Equation numbers and notation restart in this part.
+
+\subsection{1. The finite statement}\label{the-finite-statement}
+
+\textbf{Lemma 1 (shared coefficients).} Let \(R,I,J\) be finite sets, let \(T,P>0\), and let \(a_{\nu i},b_{\nu j}\) be complex numbers. Some two sign vectors \(g\in\{-1,1\}^{I}\) and \(f\in\{-1,1\}^{J}\), each used unchanged in every row, satisfy
+
+\[
+\sum_{\nu\in R}
+\left|T^{-1/2}\sum_{i\in I}g_i a_{\nu i}\right|^2
+\left|P^{-1/2}\sum_{j\in J}f_j b_{\nu j}\right|^2
+\ge \frac1{TP}\sum_{\nu\in R}
+\left(\sum_i|a_{\nu i}|^2\right)
+\left(\sum_j|b_{\nu j}|^2\right).
+\tag{1}
+\]
+
+\textbf{Proof.} Choose all coordinates of \(g,f\) independently with mean zero and square one. For a fixed row, \(\mathbb E|\sum_i g_i a_{\nu i}|^2=\sum_i|a_{\nu i}|^2\). The two sign vectors are independent, so the expectation of the product of the two squared polynomials is the product of their expectations. Summing proves that the expectation of the left side equals the right side. A finite average has an outcome at least as large as its average. Rows need not be independent. The two coefficient vectors are selected once, not separately for each row. \(\square\)
+
+Literal zero entries and fixed profiles are already covered by the row-dependent diagonal masses in (1). For unit-modulus arrays the lower bound is \(|R||I||J|/(TP)\). This is the ordinary diagonal/randomization argument.
+
+\subsection{2. Application to the notebook's actual family}\label{application-to-the-notebooks-actual-family}
+
+Let \(\mathcal O=\mathbb Z[\omega]\), \(\omega=e^{2\pi i/3}\). An integral ideal is good if it is prime to the primes above \(2,3\). Use ideal norms, the fixed primary generator congruent to \(1\pmod3\) for every good ideal, and the literal zero extension of residue symbols. Write
+
+\[
+\rho_x(n)=(n/x)_3,\qquad
+\alpha_{x,y}(n)=\rho_x(n)\overline{\rho_y(n)},\qquad
+\eta_\kappa(n)=(n/\kappa)_2.
+\]
+
+Here ideal arguments are evaluated using those primary representatives. For \(N\mathfrak a\sim X\), meaning \(X<N\mathfrak a\le2X\), set
+
+\[
+\begin{aligned}
+F(D,T,P,K;g,f)
+={}&\sum_{\substack{Nx,Ny\sim D\\x,y\ {\rm good,\ squarefree}\\(x,y)=1}}
+\sum_{\substack{N\kappa\sim K\\\kappa\ {\rm good,\ squarefree}}}
+\left|T^{-1/2}\sum_{\substack{Nt\sim T\\t\ {\rm good}}}
+g_t\alpha_{x,y}(t)\right|^2\\
+&\hspace{22mm}\cdot
+\left|P^{-1/2}\sum_{\substack{Nr\sim P\\r\ {\rm good}}}
+f_r\alpha_{x,y}(r)\eta_\kappa(r)\right|^2 .
+\end{aligned}
+\tag{2}
+\]
+
+The allowed class is common divisor-bounded sequences, independent of \(x,y,\kappa\); in particular it includes all \(|g_t|,|f_r|\le1\) with zeros permitted. The ordinary inner indices need not be squarefree. The central polynomial does not depend on \(\kappa\).
+
+\textbf{Proposition 2 (diagonal-scale lower example).} Fix \(\tau,p,k>0\), and put \(T=D^\tau,P=D^p,K=D^k\). For all sufficiently large \(D\),
+
+\[
+\sup_{|g_t|,|f_r|\le1}F(D,T,P,K;g,f)
+\gg_{\tau,p,k}
+\frac{D^2K}{(\log D)^2\log K\log T\log P}
+=D^{2+k-o(1)}.
+\tag{3}
+\]
+
+\textbf{Proof.} Assign the five roles \(x,y,\kappa,t,r\) to rational primes in the respective reduced classes \(1,4,7,10,13\pmod{33}\). Each class is \(1\pmod3\), so its primes split in \(\mathcal O\). Choose one prime ideal above each rational prime. In a fixed positive relative interval of length comparable to \(X\), each class supplies \(\gg X/\log X\) such ideals. This is the prime number theorem for the fixed modulus \(33\), supplied, for example, by {[}BMOR, Theorem 1.3{]}.
+
+Use the corresponding dyadic packet for each role. Distinct rational residue classes make all five packets disjoint even when their norm ranges overlap. Every chosen outer ideal is squarefree. Every selected column is coprime to every selected row modulus, so no character entry in these arrays is zero. All entries have absolute value one.
+
+There are \[
+|R|\gg\frac{D^2K}{(\log D)^2\log K},\qquad
+|I|\gg\frac{T}{\log T},\qquad |J|\gg\frac{P}{\log P}
+\] retained rows and columns. Distinct endpoint pairs give distinct cubic characters: the good prime conductors and their nontrivial local exponents \(1,2\) recover the ordered pair. Restrict the nonnegative outer sum to these rows; support \(g,f\) on these two column packets. Lemma 1 gives (3).
+
+The chosen coefficients are one actual common pair for each \(D\), with all other entries zero. They are bounded by one and therefore belong to the stated coefficient class. Prime support introduces no squarepart or cube-part issue. Although (2) imposes no \((t,\kappa)=1\) condition, this example satisfies it. \(\square\)
+
+Fixed common unit phases do not change the argument. A fixed nonzero smooth profile can be included by restricting to a relative subinterval on which its absolute value is bounded below and using the diagonal masses in (1). A fixed finite excluded set of primes can be removed. An additional prescribed ray-class restriction, a growing deletion, or a varying profile with no lower mass bound is \textbf{not} automatically covered; the surviving packet masses must then be established separately. None of those extra claims is needed for (3).
+
+\subsection{3. The exact certificate threshold}\label{the-exact-certificate-threshold}
+
+The notebook's recorded crossing is \[
+|Z_k|\le D K^{1/4}P^{-1/2}F^{1/2},
+\qquad T=P/\sqrt K.
+\tag{4}
+\] This section uses (4) only to audit the proposed positive certificate; it does not reprove the complete original source join.
+
+Put \(P=D^p,K=D^k\), with \(p-k/2>0\). To certify a target \(D^{p+7/6-\delta}\), \(\delta>0\), by (4), a coefficient-uniform power bound for \(F\) would need exponent at most \[
+b=3p+\frac13-\frac k2-2\delta.
+\tag{5}
+\] Proposition 2 excludes such a bound when \(b<2+k\). Bounds with arbitrarily small \(D^\epsilon\) losses are also excluded by choosing \(\epsilon\) smaller than this fixed gap. Thus a necessary condition for this method to obtain some fixed positive saving is \[
+k<2p-\frac{10}{9}.
+\tag{6}
+\] It is not sufficient, and equality does not allow a positive saving.
+
+At \(p=15/16\), the threshold is \(55/72\); the block \(k=3/4\) is below it by \(1/72\). At the admissible example \(k=4/5\), \[
+\tau=\frac{43}{80},\qquad
+b\big|_{\delta=0}=\frac{659}{240},\qquad
+2+k=\frac{14}{5}=\frac{672}{240}.
+\] The mean gap is \(13/240\). The constructed example makes the positive expression on the right of (4) at least \(D^{341/160-o(1)}\), whose exponent exceeds the target \(101/48\) by \(13/480\).
+
+This is \textbf{not} a lower bound for \(|Z_k|\). The signs have not been shown to arise from the original arithmetic source, and a large upper-bound expression does not make its left side large.
+
+\subsection{4. What MJ80 actually compares}\label{what-mj80-actually-compares}
+
+The five terms of MJ13, in order, are \[
+\begin{split}
+&C^{4/3}KTP^{1/3},\quad
+C^2K^{7/8}T^{3/8}P^{1/8},\quad
+C^{19/8}K^{7/8},\\
+&C^{15/8}K^{7/8}T^{5/8}P^{1/8},\quad
+C^{9/4}K^{7/8}T^{1/4}.
+\end{split}
+\] At \(T=C^{9/16},P=C^{15/16},K=C^{3/4}\), their exponents are \[
+\frac{71}{24},\ \frac{191}{64},\ \frac{97}{32},\ 3,\ \frac{195}{64}.
+\] The maximum exceeds \(133/48\) by \(53/192\). The separately recorded expression \(C^2\sqrt{KP}+C^{3/2}P^{3/2}\) has maximum exponent \(93/32\): better by \(9/64\), but still above the budget by \(13/96\). After the scalar \(C^{23/32}\) and a square root, its exponent is \(139/64=101/48+13/192\).
+
+At the different point \(T=C^{5/8},P=C,K=C^{3/8}\), the five exponents are \[
+\frac83,\ \frac{43}{16},\ \frac{173}{64},\ \frac{87}{32},\ \frac{175}{64}.
+\] The fixed-\(j\) family in {[}P90, Theorem 1.1{]} has minimum \(11/4\) there, so the five-term expression is better by \(1/64\). For \(j=2,3,4\), {[}P90{]} gives \(29/10,11/4,11/4\); for \(j\ge5\), its diagonal exponent \(3-1/j\) is already larger. These are comparisons of displayed formulas, not an optimality or cancellation result. The full proof of the older P74 estimate is not an input certified by this section.
+
+\subsection{5. Exact comparison with primary work and current access}\label{exact-comparison-with-primary-work-and-current-access}
+
+\textbf{{[}DF{]} Alexandre de Faveri,} \emph{Optimal large sieve for fixed order characters}, arXiv:2610.04045v1, Proposition 8.1, printed p.20; diagonal calculation immediately below (8.2), and Remark 8.2, p.22. In its fixed cubic Hecke-character setup, for \(A,B,Q\ge1\) and every \(\epsilon>0\), its literal statement bounds \[
+\sup_{\|\lambda\|_2=1}
+\sum_{\substack{a\in I(S)\\Na\sim A}}
+\sum_{\substack{b\in I(S)\\Nb\sim B}}
+\left|\sum_{Nq\sim Q}^{*}\lambda_q\chi_q(ab^2)\right|^2
+\ll_\epsilon (ABQ)^\epsilon
+\left(AB+M^{2/3}N^{1/3}Q+M^{1/3}N^{2/3}Q^{2/3}\right),
+\] where \(M=\min(A,B),N=\max(A,B)\), and the star restricts \(q\) to squarefree ideals. The endpoints in this displayed proposition are ordinary ideals; they are not restricted to coprime squarefree pairs. Its proof explicitly includes the \(AB\) diagonal term. Proposition 2 neither improves nor contradicts it.
+
+On 11 December 2026, the canonical metadata \url{https://arxiv.org/abs/2610.04045v1} and the full-text mirror \url{https://arxiv.cnoctave.top/pdf/2610.04045} were accessible and the specified statement and diagonal passage were reread. The direct versioned PDF was inaccessible. This is a preprint comparison, not a claim of peer-reviewed status or an audit of its entire proof.
+
+\textbf{{[}DR{]} Alexander Dunn and Maksym Radziwiłł,} \emph{Bias in cubic Gauss sums: Patterson's conjecture}, Annals of Mathematics \textbf{200} (2024), 967--1057, DOI \url{https://doi.org/10.4007/annals.2024.200.3.3}. Theorem 1.4 concerns the \(\ell^2\)-normalized squared operator norm \(\mathcal B(A,B)\) of the squarefree cubic-symbol matrix over \(\mathbb Z[\omega]\). For \(A,B\ge10\) and every \(\epsilon>0\), under GRH for Hecke \(L\)-functions over \(\mathbb Q(\omega)\), it gives \[
+\mathcal B(A,B)\gg_\epsilon
+\begin{cases}
+(AB)^{2/3},
+&A\in[\sqrt B,B^2]\setminus[B^{1-\epsilon},B^{1+2\epsilon}],\\
+(AB)^{2/3-3\epsilon},
+&A\in[B^{1-\epsilon},B^{1+2\epsilon}].
+\end{cases}
+\] In particular its balanced bound exceeds the elementary diagonal scale. The proof uses normalized cubic Gauss coefficients, not random signs recovering the diagonal. Both settings use the Eisenstein field, but the operators differ. This is the stated historical theorem, not a claim about the latest possible lower bounds.
+
+The unversioned primary PDF \url{https://arxiv.org/pdf/2109.07463} currently serves version 3, dated 14 May 2024. Theorem 1.4, Remark 1.1, printed p.7, and its proof opening on p.50 were reread. The versioned URL failed; the unversioned PDF and publisher metadata \url{https://annals.math.princeton.edu/2024/200-3/p03} were accessible.
+
+\textbf{{[}BMOR{]} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer,} \emph{Explicit bounds for primes in arithmetic progressions}, Illinois Journal of Mathematics \textbf{62} (2018), 427--532, Theorem 1.3. It supplies \(\pi(X;q,a)=\operatorname{Li}(X)/\varphi(q)+O_q(X/\log^2X)\). Subtracting at fixed positive multiples of \(X\), with \(q=33\), proves the packet count used in Proposition 2. The primary PDF \url{https://arxiv.org/pdf/1802.00085}, version 3, was accessible, and the theorem on printed p.5 was reread. This is the only non-elementary analytic input to Proposition 2.
+
+\textbf{{[}P90{]}} \emph{Quadratic coefficient frames in cubic conductor-pair means}, v1, 1 November 2026, equations (1.1)--(1.3) and Theorem 1.1: \url{https://rstation.ai/problems/riemann_hypothesis/papers/90}. The actual definitions and theorem were accessible and reread. They establish what coefficient class the internal estimate proposed to cover. This project-stream source is not independent validation of its analytic claims.
+
+No Xu--Sang theorem is used or newly checked. No new paper search was undertaken.
+
+\subsection{6. Exact offline replay}\label{exact-offline-replay}
+
+The accompanying replay/coefficient\_replay.py uses only Python's standard library and exact integers and fractions. It recomputes every exponent above and enumerates all \(64\) pairs of three-coordinate sign vectors for eight actual character rows.
+
+For the finite example, \((D,K,T,P)=(1000,600,300,700)\). A pair \((a,b)\) denotes the primary generator \(a+b\omega\), with norm \(a^2-ab+b^2\).
+
+\small\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Role & Prime norms and chosen primary generators \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x\) & \(1123:(1,-33)\), \(1321:(31,-9)\) \\
+\(y\) & \(1093:(-29,-36)\), \(1291:(-41,-15)\) \\
+\(\kappa\) & \(601:(1,-24)\), \(733:(19,-12)\) \\
+\(t\) & \(307:(-17,-18)\), \(373:(-17,-21)\), \(439:(-23,-18)\) \\
+\(r\) & \(739:(-23,-30)\), \(937:(-32,-3)\), \(1069:(25,-12)\) \\
+\end{longtable}\normalsize
+
+At a row prime ideal of norm \(q\) generated by \(a+b\omega\), the script uses the exact homomorphism \(\omega\mapsto -a/b\pmod q\). Modular exponentiation computes the cubic and quadratic symbols, and arithmetic in \(\mathbb Z[\omega]\) computes squared complex absolute values. Every row uses the same two coefficient vectors.
+
+The exact average is \[
+\frac{8\cdot3\cdot3}{300\cdot700}=\frac3{8750}.
+\] A maximizing shared choice is \(g=(1,-1,-1)\), \(f=(1,1,1)\), in the displayed column order. It gives \(29/52500\), or \(29/18\) times the diagonal expectation. All exact assertions passed when run. These small finite scales illustrate Lemma 1; they do not satisfy the crossing relation or prove the asymptotic packet count.
+
+\subsection{7. Derivation locators and final scope}\label{derivation-locators-and-final-scope}
+
+The following snapshots were reread, and their hashes agree with the saved locator.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{O:} 01-research-state.txt, SHA-256 \nolinkurl{03d3f34c95b8b43c22dcb74de2ac094d719602d0c1a86b28d7cc44f65658b3af}. Read lines 24990--25110 (MJ10--MJ13 and their coefficient restrictions) and 25225--25280 (the exact mean and squarepart context).
+\item
+  \textbf{U:} research-state-updated.txt, SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}. Read lines 28545--28577 (MJ80) and 29480--29556 (MJ93). These later sections do not occur in O.
+\item
+  \textbf{Earlier reconstruction:} earlier reconstruction notes, coefficient sections A--C; and private\_source\_locator.md, lines 565--809. Both were reread. The latter has SHA-256 \nolinkurl{f6b21ef8df5242a193c96c814b2cd9023ac0816e9e038d079a98a54316dc3a93}.
+\end{itemize}
+
+The full derivation is the finite expectation identity plus a fixed-modulus prime-counting input. It rules out a power saving below the row-count exponent for arbitrary bounded common coefficients. That necessary diagonal term is standard, not a newly discovered arithmetic bias. The exact fractions in (6) arise from this notebook's normalization. No natural published conjecture beyond the failed internal extension has been identified as refuted. The result remains useful as a precise boundary on what the positive estimate can certify; it supplies no lower bound on the signed source, no optimality theorem for \(F\), and no route from one auxiliary block to the full RH statement.
+
+\subsection{Provenance and AI disclosure}\label{provenance-and-ai-disclosure}
+
+Recovered from \nolinkurl{research-state-updated.txt} (U, 30,601 lines through MJ104; SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}). Public comparison: \url{https://github.com/cosmosgeek0/Riemann-Hypothesis}, commit \nolinkurl{694cb43c3a1013b9f6e5c6fcc869d69100635c50}. Earlier checks and precise source locators are retained; \texttt{source\_coverage.md} in the transfer lists the additional reading and exclusions. MJ104 and the published local-energy paper are not proof inputs. No new experiment or proof search is reported; historical numerical certificates are identified separately. Priority is not asserted.
+
+\textbf{AI disclosure.} OpenAI ChatGPT assisted with recovery, proof reconstruction and review, literature comparison, drafting and compilation. This is not independent human refereeing or formal proof-assistant certification.
+
+\end{document}

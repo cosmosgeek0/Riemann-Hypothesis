@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,longtable,array,graphicx,xcolor}
+\usepackage{fancyvrb,upquote}
+\usepackage{xurl,hyperref}
+\definecolor{linkblue}{RGB}{26,64,108}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfkeywords={theta kernel, entire functions, weighted polynomial approximation, interval arithmetic, inertia},pdftitle={Theta derivative closure and an archived finite operator certificate}}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{0.2em}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTpre}{0.5em}\setlength{\LTpost}{0.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\newcommand{\passthrough}[1]{#1}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{224D}{\ensuremath{\asymp}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{202F}{\,}
+\allowdisplaybreaks[2]
+\title{Theta derivative closure and an archived finite operator certificate}
+\author{\texttt{admin@cosmosgeek.org}\\[2pt]\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The first part characterizes the closed derivative span of the Riemann theta kernel in its original weighted Hilbert norm by vanishing of the entire Laplace transform at the zeros of xi with their full multiplicities. We derive the necessary area-norm and exterior estimates and apply Taylor\textquotesingle s classical convex polynomial-density theorem. The second part documents the original finite $N=3$ interval certificate, its input matrix and rational inertia, with the additional analytic premises needed for a whole-line gap interpretation. The finite program is supplied for independent replay, not represented as a fresh run or an endpoint spectral theorem.
+\end{abstract}
+\noindent\textbf{Keywords.} theta kernel, entire functions, weighted polynomial approximation, interval arithmetic, inertia.
+
+\section{Part I. Derivative closure}\label{part-i.-derivative-closure}
+
+\subsection{1. Exact statement and normalization}\label{exact-statement-and-normalization}
+
+Write \[
+\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+\qquad \Xi(z)=\xi(\tfrac12+z).
+\] For \(x\ge0\), set \[
+\Phi(x)=2\sum_{n\ge1}
+ \bigl(2\pi^2n^4e^{9x/2}-3\pi n^2e^{5x/2}\bigr)
+ e^{-\pi n^2e^{2x}},
+\] and extend evenly. Romik {[}R{]}, equations (1.8)--(1.11), gives precisely this normalization, positivity, smoothness, evenness, and the transform \[
+\int_{\mathbb R}\Phi(x)e^{zx}\,dx=\Xi(z).                 \tag{T1}
+\] His Fourier variable is \(t=-iz\). For a direct normalization check, put \(\omega(y)=\sum_{n\ge1}(2\pi^2n^4y^2-3\pi n^2y)e^{-\pi n^2y}\). Then \(\Phi(x)=2e^{x/2}\omega(e^{2x})\). Termwise Mellin integration for \(\Re s>1\) gives \[
+\int_0^\infty\omega(y)y^{s/2-1}\,dy
+ =[2\Gamma(s/2+2)-3\Gamma(s/2+1)]\pi^{-s/2}\zeta(s)
+ =\xi(s).
+\] The substitution \(y=e^{2x}\) and the even theta identity give (T1), with analytic continuation justified by the theta tails.
+
+Consequently, \[
+M:=\int_{\mathbb R}e^{x/2}\Phi(x)\,dx=\xi(1)=\tfrac12,
+\quad
+w(x):=\frac{\cosh(x/2)}{M\Phi(x)},\quad
+\mathcal H:=L^2(\mathbb R,w(x)\,dx).
+\] Let \[
+G_k(z):=\int_{\mathbb R}k(x)e^{zx}\,dx,\qquad
+\mathcal K:=\overline{\operatorname{span}\{\Phi^{(j)}:j\ge0\}}^{\,\mathcal H}.
+\] All integrals defining \(G_k\) and its derivatives converge for \(k\in\mathcal H\).
+
+\textbf{Theta closure theorem (CJ1).} If \(m_\alpha\) denotes the multiplicity of a zero \(\alpha\) of \(\Xi\), then \[
+\boxed{\quad
+\mathcal K=\{k\in\mathcal H:
+ G_k^{(\ell)}(\alpha)=0
+ \text{ for every zero }\alpha,\ 0\le\ell<m_\alpha\}.
+\quad}                                                   \tag{CJ1}
+\] The full multiplicity conditions are part of the statement.
+
+\subsection{2. The continuous area norm}\label{the-continuous-area-norm}
+
+The first theta term, with the remaining terms exponentially smaller, gives \[
+\Phi(x)\sim4\pi^2e^{(9/2)|x|-\pi e^{2|x|}},\qquad
+w(x)\sim(4\pi^2)^{-1}e^{\pi e^{2|x|}-4|x|}.              \tag{T2}
+\] For each \(j\), differentiation gives the upper bound \(\lvert\Phi^{(j)}(x)\rvert\le C_j
+e^{(9/2+2j)|x|-\pi e^{2|x|}}\) outside a compact interval; thus \(\Phi^{(j)}\in\mathcal H\). Cauchy--Schwarz gives \[
+|G_k^{(\ell)}(z)|\le\|k\|_{\mathcal H}
+\left(\int_{\mathbb R}|x|^{2\ell}e^{2\Re(z)x}w(x)^{-1}\,dx\right)^{1/2}.
+                                                               \tag{T3}
+\] The right integral is locally uniformly finite. Hence \(G_k\) is entire and every jet evaluation is continuous. Integration by parts in (T1) gives \(G_{\Phi^{(j)}}(z)=(-z)^j\Xi(z)\), proving the forward inclusion in (CJ1).
+
+Define \[
+W(s):=\frac{\pi^{|s|+2}}{\Gamma(|s|+3)},\qquad
+v(x):=\int_{\mathbb R}W(s)e^{2sx}\,ds.
+\] For \(x\ge0\), with \(\lambda=\pi e^{2x}\), \[
+\int_0^\infty W(s)e^{2sx}\,ds
+=e^{-4x}\int_2^\infty\frac{\lambda^u}{\Gamma(u+1)}\,du
+\sim e^{-4x+\lambda}.                                    \tag{T4}
+\] Here the leading constant is one. Indeed, Stirling's formula reduces the exponent to \(f_\lambda(u)=u(1+\log(\lambda/u))\), maximized at \(u=\lambda\). The integral outside \([\lambda/2,2\lambda]\) is \(O(\lambda^A e^{c\lambda})\) for some \(c<1\): use monotonicity on the lower interval and \(f_\lambda'(u)\le-\log2\) on the upper tail. On the central interval put \(u=\lambda+y\sqrt\lambda\). After division by \(e^\lambda\), the integrand times \(du\) tends to \((2\pi)^{-1/2}e^{-y^2/2}\,dy\), dominated by \(Ce^{-y^2/4}\), since \(f_\lambda''(u)=-1/u\). Dominated convergence proves (T4). The negative-\(s\) part of \(v(x)\) is bounded for \(x\ge0\). Evenness and compact-set positivity now imply \[
+v(x)\sim e^{\pi e^{2|x|}-4|x|},\qquad
+v\asymp w,\qquad v(x)/w(x)\longrightarrow4\pi^2.
+\] For every real \(s\), \(k(x)e^{sx}\in L^1\cap L^2\). Plancherel with Fourier convention \(e^{itx}\), followed by Tonelli, yields \[
+\frac1{2\pi}\int_{\mathbb C}W(\Re z)|G_k(z)|^2\,dA(z)
+=\int_{\mathbb R}|k(x)|^2v(x)\,dx.                       \tag{CJ2}
+\] Here \(dA=ds\,dt\) is unnormalized Lebesgue area. This is equivalent to the original norm, not equal to it. No converse transform-range theorem is needed below.
+
+\subsection{3. Uniform exterior estimates and entire division}\label{uniform-exterior-estimates-and-entire-division}
+
+Let \(z=s+it\), \(s\ge1\), and \(\theta=\arg z\). The Euler product bounds \(\zeta(s+1/2+it)\) uniformly above and away from zero. Apply the shifted sectorial Stirling formula {[}D{]} to \[
+\Xi(z)=\tfrac12(z^2-\tfrac14)\pi^{-z/2-1/4}
+\Gamma(z/2+1/4)\zeta(z+1/2).
+\] Uniformly for \(s\ge1\), \(t\in\mathbb R\), \[
+|\Xi(z)|^2\asymp
+ |z|^{s+7/2}(2\pi)^{-s}e^{-s-t\theta}.
+\] Compact subsets are absorbed into the constants. Real Stirling for \(W\) gives \[
+\rho(z):=W(\Re z)|\Xi(z)|^2
+\asymp |z|^{7/2}s^{-5/2}e^{F(z)},\qquad
+F(z)=s\log\frac{|z|}{2s}-t\arg z.                       \tag{CJ3}
+\] For \(u=t/s\), \[
+F(z)/s=-\log2+\tfrac12\log(1+u^2)-u\arctan u\le-\log2.
+\] The last two terms are even and have derivative \(-\arctan u\) for \(u\ge0\). Since \(F(z/r)=F(z)/r\), and the displayed prefactor scales by \(r^{-1}\), \[
+\rho(z/r)\le Cr^{-1}\rho(z)
+\quad(0<r\le1,\ |\Re z|\ge1).                           \tag{CJ4}
+\] The left exterior follows from evenness of \(\Xi,W\). This estimate is not asserted in the central zero strip.
+
+Suppose \(k\) meets the conditions on the right of (CJ1). Then \(H=G_k/\Xi\) is entire. To justify sector Phragmén--Lindelöf, an order estimate must precede the exponential-type estimate. From (T2)--(T3), both \(G_k\) and \(\Xi\) have \(\log M(R)=O(R\log R)\). Jensen gives \(N_\Xi(R)=O(R\log R)\). The even Hadamard product is therefore \[
+\Xi(z)=\Xi(0)\prod_{\alpha\ {\rm mod}\ \pm}
+ (1-z^2/\alpha^2),                                      \tag{T5}
+\] with multiplicities. Pairing is legitimate because \(\sum|\alpha|^{-2}<\infty\); evenness removes the possible linear exponential.
+
+For each large integer \(n\), exclude intervals of radius \(\delta_n=c/(n\log n)\) around the moduli of zeros with \(|\alpha|\le2n+2\). A sufficiently small fixed \(c\) leaves \(R_n\in[n,n+1]\). On \(|z|=R_n\), every inner factor \(|\alpha|\le2R_n\) has magnitude at least \(\delta_n^2/(2R_n)^2\). Their total logarithm is at least \(-O(R_n\log^2R_n)\). For the tail, use \(\log|1-z^2/\alpha^2|\ge-2R_n^2/|\alpha|^2\) and partial summation of the zero count; its cost is \(O(R_n\log R_n)\). Thus \[
+\min_{|z|=R_n}|\Xi(z)|\ge e^{-CR_n\log^2R_n}.
+\] The maximum principle for the entire quotient gives \(\log M_H(R)=O(R\log^2R)\). In particular its order is at most one. No separation or simplicity assumption on the zeros has entered.
+
+Also (T2), with \(y=\pi e^{2x}\), gives \[
+\int_{\mathbb R}w(x)^{-1}e^{2sx}\,dx
+\le C\pi^{-s}\Gamma(s+2)\quad(s\ge1).
+\] Combining it with the exterior lower bound for \(\Xi\) proves \[
+|H(s+it)|\le C\|k\|_{\mathcal H}s^{3/4}|z|^{-7/4}
+\exp\!\left(\frac s2\log\frac{2s}{|z|}
+                  +\frac t2\arg z\right),\quad s\ge1.    \tag{CJ5}
+\] The analogous left bound uses evenness of \(w,\Xi\); \(H\) itself need not be even.
+
+\subsection{4. The quotient lens and the classical approximation input}\label{the-quotient-lens-and-the-classical-approximation-input}
+
+Put \[
+K=\overline{\{u+iv:|v|<\pi/6,\
+ |u|<\tfrac12\log(2\cos2v)\}},\qquad
+h_K(z)=\sup_{\tau\in K}\Re(\tau z).
+\] The function \(\tfrac12\log(2\cos2v)\) has second derivative \(-2\sec^2(2v)\), so \(K\) is compact and convex; \(0\) is interior. In particular \(h_K(z)\ge c|z|\). Direct maximization gives \[
+h_K(e^{i\theta})=
+b(\theta):=\tfrac12\cos\theta\log(2\cos\theta)
+             +\tfrac12\theta\sin\theta
+\quad(|\theta|\le\pi/3),
+\] attained at \(v=-\theta/2\), \(u=\tfrac12\log(2\cos\theta)\). In the upper vertical sector it equals \((\pi/6)\sin\theta\); reflection gives the other sectors.
+
+In the two horizontal sectors, (CJ5) bounds \(H\) by \(C_He^{h_K}\); the prefactor is \(O(|z|^{-1})\). On the boundary of the upper vertical sector, multiplying by \(e^{i\pi z/6}\) cancels the boundary rate. Phragmén--Lindelöf applies in this sector of opening \(\pi/3\): the earlier order bound permits a growth exponent strictly below \(3\). The lower sector uses \(e^{-i\pi z/6}\). Absorbing compact sets yields \[
+|H(z)|\le C_He^{h_K(z)}\quad(z\in\mathbb C).             \tag{T6}
+\] This direct proof does not use a Borel continuation theorem.
+
+For every \(0<a<1\), \[
+\rho(z)\le C_a e^{-2a h_K(z)}\quad(z\in\mathbb C).        \tag{T7}
+\] In the right exterior, (CJ3) has exponential part \(e^{-2|z|b(\arg z)}\). For \(\pi/3\le\theta<\pi/2\), the difference \(b(\theta)-(\pi/6)\sin\theta\) vanishes at \(\pi/3\) and has derivative \[
+-\tfrac12\sin\theta\log(2\cos\theta)
++\tfrac12(\theta-\pi/3)\cos\theta\ge0.
+\] Thus \(b\ge h_K\) throughout the right exterior; the polynomial prefactor is absorbed by the slack \(1-a\). Reflection treats the left exterior. In \(|s|\le1\), fixed-strip Stirling and polynomial growth of \(\zeta\) give \(\rho(s+it)\le C(1+|t|)^A e^{-\pi|t|/2}\). Together with \(h_K(s+it)\le(\log2)|s|/2+\pi|t|/6\), this proves (T7) in the remaining strip. The fixed-strip zeta bound is unconditional: Euler summation proves it uniformly on a right-hand fixed strip, and the functional equation covers the remaining strip. There is no central-strip lower bound for \(\Xi\).
+
+Fix \(0<r<a<1\). Then (T6) implies \[
+H(r\,\cdot)\in
+\mathcal A_{\psi_a}:=\{f\text{ entire}:
+       \int_{\mathbb C}|f(z)|^2e^{-\psi_a(z)}\,dA(z)<\infty\},
+\qquad \psi_a=2a h_K.
+\] This is precisely a space to which Taylor {[}T, Theorem 2(ii){]} applies: \(\psi_a\) is a finite convex real function, and its convex conjugate is the indicator function of \(2aK\), finite on a neighborhood of zero. The complex-pairing convention causes no change because \(K\) is invariant under conjugation. Equivalently \(1\in\mathcal A_{\psi_a}\), and part (i) supplies the conjugate condition. Smoothness of the potential is not required. Taylor therefore gives polynomials \(p_n\) with \[
+\int_{\mathbb C}|p_n-H(rz)|^2e^{-2ah_K}\,dA\to0.
+\] By (T7) the same convergence holds with weight \(\rho\). Let \(k_{r,n}=p_n(-d/dx)\Phi\). Its transform is \(\Xi p_n\). (CJ2) and \(v\asymp w\) make \(k_{r,n}\) Cauchy in \(\mathcal H\). Its limit \(k_r\) lies in \(\mathcal K\). The entire weighted norm controls uniform convergence on compact sets by the submean inequality, while (T3) makes Laplace evaluation continuous in \(\mathcal H\). Consequently \[
+G_{k_r}(z)=\Xi(z)H(rz).                                 \tag{CJ6}
+\] This constructs actual Hilbert-space vectors; no unproved converse to (CJ2) is used.
+
+\subsection{5. Strong endpoint in the original norm}\label{strong-endpoint-in-the-original-norm}
+
+For \(|\Re z|\le2\) and \(0<r\le1\), (T6) gives \(|H(rz)|\le C_He^{\pi|\Im z|/6}\). Fixed-strip Stirling gives \(|\Xi(z)|^2\le C(1+|\Im z|)^A e^{-\pi|\Im z|/2}\). Since \(W\) is bounded on this strip, \(\rho(z)|H(rz)|^2\) has an integrable majorant of the form \(C(1+|t|)^Ae^{-\pi|t|/6}\), uniformly in \(r\). Dominated convergence handles the whole strip, including zeros of \(\Xi\).
+
+In the exterior use \(r\ge3/4\). The substitution \(z'=rz\) sends \(|\Re z|>2\) into \(|\Re z'|>3/2\), entirely inside the validity region of (CJ4). Hence \[
+\begin{split}
+\int_{\substack{|\Re z|>2\\|z|>R}}
+\rho(z)|H(rz)|^2\,dA(z)
+&\le Cr^{-3}
+\int_{\substack{|\Re z'|>1\\|z'|>3R/4}}
+\rho(z')|H(z')|^2\,dA(z').
+\end{split}                                             \tag{T8}
+\] The factor \(r^{-3}\) includes \(r^{-1}\) from the weight and \(r^{-2}\) from area. The right tail tends to zero uniformly in \(r\), because \(\rho|H|^2=W|G_k|^2\) is integrable by (CJ2). The uncontracted tail also tends to zero; on compact sets \(H(rz)\to H(z)\) uniformly. Thus \[
+\int_{\mathbb C}\rho(z)|H(rz)-H(z)|^2\,dA(z)\to0.
+\] Apply (CJ2) to the actual vectors \(k_r-k\) supplied by (CJ6): \[
+k_r\longrightarrow k\quad\text{in }\mathcal H.           \tag{CJ7}
+\] Closedness of \(\mathcal K\) proves the reverse inclusion in (CJ1).
+
+\subsection{6. Audit disposition and precise limits}\label{audit-disposition-and-precise-limits}
+
+\textbf{No mathematical gap was identified in this retained proof.} That judgment concerns (CJ1) in exactly the stated weighted Hilbert space, using the cited classical theorems. It does not certify the surrounding operator or positivity claims in the research notebook.
+
+The preservation-critical points are:
+
+\begin{itemize}
+\tightlist
+\item
+  Keep the factor \(2\) in \(\Phi\), \(M=1/2\), \(dA=ds\,dt\), and \(1/(2\pi)\) in (CJ2). Its right weight is \(v\), with \(v/w\to4\pi^2\), not \(w\) itself.
+\item
+  Entire division requires all zero jets through multiplicity minus one. The sparse-circle argument supplies the growth hypothesis before Phragmén--Lindelöf.
+\item
+  Apply Taylor to the convex intermediate potential \(2ah_K\), not directly to \(-\log\rho\). The latter has zero singularities and has not been shown convex. No norm equivalence to a conjecturally convexified weight is used.
+\item
+  The original CJ6 used theta translations and a Borel contour. The retained reconstruction replaces that step by Taylor's theorem and constructs \(k_r\) as a limit of actual derivative combinations. It needs neither that contour theorem nor the notebook's converse area-range assertion.
+\item
+  In the dilation step, keep the split at \(|\Re z|=2\), \(r\ge3/4\), and the changed domain \(|\Re z'|>3/2\) before enlarging it to \(|\Re z'|>1\). A ratio estimate restricted to the original exterior cannot simply be reused after shrinking its boundary. Formula (T8) explicitly repairs that domain issue.
+\end{itemize}
+
+This is a useful exact description of a closed derivative-generated space, obtained as a specific application of Taylor. It supplies no effective approximation rate, no computable projection stopping criterion, no sign of a complementary form, and no zero-location or zero-simplicity conclusion. There is no separate novelty claim.
+
+\subsection{7. Source locator and checked input list}\label{source-locator-and-checked-input-list}
+
+The following local material was reopened in this audit:
+
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact portions read or checked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Original project source, 01-research-state.txt & Lines 9203--9249 and 20339--20544 & Original normalization and full CJ1--CJ7 derivation, including its older Borel construction and endpoint \\
+Intermediate continuation, research-state.txt & Lines 9610--9655 and 20740--20985 & Normalization, full closure proof, limitations and immediate surrounding context \\
+Latest exported research-state-updated.txt & W/U ranges 9620--9665 and 20740--20985 compared exactly; identical & Confirms that the supplied updated snapshot does not alter this deduction; it was not counted as a fresh independent proof reading \\
+earlier reconstruction notes & Section D, lines 247--601 & Complete retained Taylor reconstruction audited \\
+private\_source\_locator.md & Opening source map; section D, lines 811--1165, verified exactly identical to the preceding D & Existing classification, source provenance and scope \\
+\end{longtable}\normalsize
+
+\textbf{{[}T{]}} B. A. Taylor, \emph{On weighted polynomial approximation of entire functions}, Pacific Journal of Mathematics \textbf{36} (1971), 523--539. Primary publisher PDF: \url{https://msp.org/pjm/1971/36-2/pjm-v36-n2-p22-s.pdf}. Theorem 2 on printed p.526 was reopened as both extracted text and page image. Its two-part hypothesis/conclusion, and the preceding definitions of the entire weighted space and convex conjugate, were checked. This is the principal published result used in the deduction.
+
+\textbf{{[}R{]}} Dan Romik, \emph{Orthogonal polynomial expansions for the Riemann xi function}, arXiv:1902.06330v3, 5 May 2019. Primary author PDF: \url{https://arxiv.org/pdf/1902.06330}. Section 1.1.1, printed pp.1--2, especially equations (1.8)--(1.11), was reopened as text and page image. It fixes the factor \(2\), evenness, and Fourier convention; the Mellin calculation above checks the change of variable independently.
+
+\textbf{{[}D{]}} NIST Digital Library of Mathematical Functions, §5.11, equations 5.11.3, 5.11.7 and 5.11.9, \url{https://dlmf.nist.gov/5.11}. The actual shifted formula \(\Gamma(az+b)\sim\sqrt{2\pi}e^{-az}(az)^{az+b-1/2}\), with fixed \(a>0,b\), and its sector condition \(|\arg z|\le\pi-\delta\), were checked. Set \(a=1/2,b=1/4\); this is uniform on the right exterior, whereas a fixed-strip formula alone would not justify (CJ3).
+
+All three indispensable cited sources were accessible. Other standard analytic inputs are Plancherel, Tonelli, Jensen, Hadamard factorization, the maximum principle, sector Phragmén--Lindelöf, and the submean inequality. Their applications and the needed hypotheses are displayed above. The notebook's Shishkin, Odinokov, Eremenko--Ostrovskii and Chávez--Prado--Reyes comparisons were not re-audited in this preservation pass and are not used as proof inputs here. No inaccessible source is required by the retained deduction, and no exhaustive priority search is asserted.
+
+\section{Part II. Finite compression and rational inertia}\label{part-ii.-finite-compression-and-rational-inertia}
+
+\subsection{What has been recovered}\label{what-has-been-recovered}
+
+The accompanying replay/n3\_original\_verifier.py is the \textbf{byte-for-byte program body} between the notebook markers \texttt{BEGIN\_FIXED\_N3\_VERIFIER\_PYTHON} and \texttt{END\_FIXED\_N3\_VERIFIER\_PYTHON} in the complete updated notebook U, lines 13893--14186.
+
+\begin{itemize}
+\tightlist
+\item
+  Program: 11,435 bytes.
+\item
+  SHA-256: \nolinkurl{0af01e737ae8d286cf60432c7078c23fdf43439a8767041f305f35578c42e0b5}.
+\item
+  U: 30,601 lines, SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}.
+\item
+  The program uses only decimal and fractions from the Python standard library.
+\item
+  It contains its own directed interval operations, elementary-function enclosures, all matrix inputs, exact rational LDL calculation and tail comparisons. No external table, matrix file, numerical library, seed or network access is required.
+\end{itemize}
+
+An independent reader may run it with:
+
+\begin{verbatim}
+python3 replay/n3_original_verifier.py
+\end{verbatim}
+
+The notebook records successful execution and independent reruns at U14189--14197. That historical record is not presented as a new successful run.
+
+\subsection{Exact finite object}\label{exact-finite-object}
+
+The code takes
+
+\[
+R=21/20,\quad L=21/10,\quad m=48,\quad
+h'=3/10,\quad \epsilon=3/5,\quad \eta=1/500,
+\]
+
+and the prime shifts \(\pm\log2,\pm\log3\), with coefficients \(c_n=\log n/\sqrt n\). It uses 1,024 positive log-linear integration cells on \([0,R]\), 80-digit directed arithmetic, and exact rational inertia on two parity blocks.
+
+Define \[
+\Phi(x)=2\sum_{n\ge1}(2\pi^2n^4e^{9x/2}-3\pi n^2e^{5x/2})
+e^{-\pi n^2e^{2x}}\quad(x\ge0),
+\qquad \Phi(-x)=\Phi(x),
+\] \[
+M=\tfrac12,\quad
+a(x)^2=\frac{M\Phi(x)}{\cosh(x/2)},\quad
+c_0=-\gamma_{\!E}-\frac{\pi}{2}-3\log2-\log\pi,
+\] \[
+q_k=2k+\tfrac12,\qquad
+\psi(v)=2\sum_{k\ge0}\frac{v}{q_k(q_k^2+v)}.
+\]
+
+On \(I=(0,L)\), take the normalized cosine basis \(e_0=L^{-1/2}\), \(e_j=(2/L)^{1/2}\cos(j\pi x/L)\), \(j\ge1\), and evaluate \(a\) at \(x-R\). Let \(J\) be the compression of the four prime shifts to \(I\), \(P_m\) the first 48 cosine modes, and
+
+\[
+C_J=P_mJ^2P_m-(P_mJP_m)^2,\qquad
+C_h=P_m(h'+\eta a^{-2})^{-1}P_m.
+\]
+
+Every entry of \(J^2\) retains its two-step overlap with \(I\); the mixed 2/3 paths are included. A positive upper integration density gives \(C_{\rm up}\ge C_h\), and interval row-radius bounds give a rational lower matrix \(K_{\rm lo}\) for
+
+\[
+\operatorname{diag}(\psi((j\pi/L)^2)+c_0)
+-P_mJP_m-\epsilon^{-1}C_J-h'I.
+\]
+
+The exact rational blocks tested are
+
+\[
+\begin{pmatrix}
+-C_{\rm up}&I\\
+I&K_{\rm lo}-10^{-3}I
+\end{pmatrix}.
+\]
+
+The notebook's recorded negative/positive counts are \(25/23\) in the even block and \(24/24\) in the odd block. The first 24 directions in each block belong to \(-C_{\rm up}\). Removing them by block congruence leaves one negative and 47 positive directions for the shifted 48-mode lower matrix.
+
+The program additionally checks the high-mode lower bound \(>9/10=h'+\epsilon\), the pointwise-density enclosure, matrix error allowances, the theta exterior envelope, the scalar exterior Schur inequality and the finite-prime norm-tail bound \(b_3<1/500\).
+
+\subsection{What the program does not establish by itself}\label{what-the-program-does-not-establish-by-itself}
+
+Passing its assertions certifies these finite enclosures and exact inertias. The interpretation as a whole-line spectral theorem also uses the following written arguments, all present in U:
+
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dependency
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Positive theta jump generator and its one-dimensional kernel & 9627--9820 & Defines the operator and the probability-space normalization \\
+Exact diagonal cancellation and distinction between two finite-prime truncations & 10006--10057 & Identifies \(A_3\) as retaining the full diagonal and truncating only the off-diagonal prime sum \\
+Original closed form and operator domain & 11653--11710 & Justifies the maximal logarithmic form description and compact smooth core \\
+Complete Bernstein symbol and layer normalization & 12799--12864 & Identifies the multiplier \(\psi(t^2)\) \\
+Zero-extension/Neumann boundary identity and common form domain & 12956--13045 & Supplies the bounded positive boundary correction; it is dropped in the lower certificate \\
+Positive-potential Schur minimization & 13080--13106 & Converts the finite lower matrix into a lower bound for the actual interval operator \\
+Analytic theta and exterior bounds underlying the original certificate & 13141--13262 & Supplies complex-disk tail estimates and the legitimate sharp core/exterior decomposition \\
+N = 3 analytic refinements & 13667--13883 & Supplies all mixed-prime overlaps, log-density curvature, exact cell integration, and improved exterior constants \\
+\end{longtable}\normalsize
+
+In ordinary \(L^2(dx)\), with \(S_\ell f(x)=f(x-\ell)\), the finite-prime operator is the closed-form realization
+
+\[
+A_3=\tfrac12 I+
+M_a\left[
+\psi(-d^2/dx^2)+c_0I
+-\sum_{n=2,3}\frac{\log n}{\sqrt n}(S_{\log n}+S_{-\log n})
+\right]M_a.
+\]
+
+Its form domain is \(\{u\in L^2:au\in D(\psi(-d^2/dx^2)^{1/2})\}\). The full \(A\) retains all von Mangoldt prime-power shifts. It is the positive theta jump generator under the unitary change of density described in U.
+
+With the stated analytic dependencies, the recorded conclusions are
+
+\[
+\lambda_2(A_3^I)>\frac{249}{500},\qquad
+\lambda_2(A_3)>\frac{497}{1000},\qquad
+\operatorname{gap}(A)>\frac{99}{200}.
+\]
+
+The last step uses the full norm estimate \(\|A_3-A\|\le b_3<1/500\) and the known simple zero eigenvalue of \(A\). This is one fixed numerical cutoff. It asserts neither the endpoint gap \(1/2\) nor a theorem uniform in the prime cutoff.
+
+\subsection{Later corrections checked}\label{later-corrections-checked}
+
+\begin{itemize}
+\tightlist
+\item
+  U14387--14395 explicitly retains both fixed certificates while rejecting the proposed uniform scaling mechanism.
+\item
+  U14784--14792 says the fixed verifier sources were unchanged.
+\item
+  U15086--15140 corrects a subsequent cutoff argument: its min--max transfer must use two different subspaces, and a zero-extended constant has a first-order boundary term. It retains the \(99/200\) bound.
+\item
+  U18310--18344 separates failure of sharp curvature from a spectral-gap upper bound, again retaining \(99/200\).
+\item
+  Later locator matches at U18532, U18743, U19019 and U19171 also retain the certificate; those matches are not claimed as independent complete proof audits.
+\end{itemize}
+
+The later domain arguments concern the zero-extension logarithmic form, not an illicit substitution of a periodic or spectral-Neumann operator for the whole-line core. The actual N3 derivation uses the positive boundary correction in the correct direction.
+
+\subsection{Classical method and distinct archived application}\label{classical-method-and-distinct-archived-application}
+
+The verification method is classical. Directed rounding and repeated interval inclusion enclose the real matrix entries; exact rational linear algebra then determines the inertia of a rational comparison matrix. The accessed primary methods comparison is S. M. Rump, \emph{Verification methods: Rigorous results using floating-point arithmetic}, \textbf{Acta Numerica 19} (2010), 287--449, DOI \href{https://doi.org/10.1017/S096249291000005X}{10.1017/S096249291000005X}. In the author's \href{https://www.tuhh.de/ti3/rump/intlab/ActaNumerica2010.pdf}{corrected PDF}, §4, equations (4.1)--(4.3), §5.3, equations (5.14)--(5.15), §5.5, equations (5.16)--(5.17), and §9, equation (9.3), were read on 11 December 2026. They supply the directed-rounding and inclusion principles, not a verification of this particular Python implementation.
+
+The block-inertia step is the classical Schur-complement congruence, commonly called Haynsworth inertia additivity. Its original reference is E. V. Haynsworth, \emph{Determination of the inertia of a partitioned Hermitian matrix}, \textbf{Linear Algebra and its Applications 1} (1968), 73--81, DOI \href{https://doi.org/10.1016/0024-3795(68)90050-5}{10.1016/0024-3795(68)90050-5}. The DOI and publisher full text were inaccessible in the earlier preservation review; that paper is a historical reference, not an unchecked proof dependency. The exact finite reasoning needed here is as follows.
+
+If a symmetric real matrix \(A\) has a symmetric rational approximation \(M\) and interval bounds prove \(\max_i\sum_j|A_{ij}-M_{ij}|\le r\), then \[
+|v^T(A-M)v|
+\le\frac12\sum_{i,j}|A_{ij}-M_{ij}|(v_i^2+v_j^2)
+\le r\|v\|^2.
+\] Thus \(M-rI\le A\le M+rI\) in quadratic-form order. This is the justification for the row-radius allowances in the code. Finite decimals converted to Fraction are exact rationals. Provided each asserted pivot is nonzero, the displayed recursion in rational\_ldl gives the exact identity \(H=LDL^T\), with \(L\) unit lower triangular and \(D\) its returned diagonal. The invertible change of variable \(w=L^Tv\) makes the quadratic form \(v^THv\) equal to \(w^TDw\), so the signs of those rational pivots count its positive and negative directions.
+
+Finally, for symmetric invertible \(A\), direct multiplication gives \[
+\begin{pmatrix}I&0\\-B^TA^{-1}&I\end{pmatrix}
+\begin{pmatrix}A&B\\B^T&D\end{pmatrix}
+\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}
+=\begin{pmatrix}A&0\\0&D-B^TA^{-1}B\end{pmatrix}.
+\] This invertible congruence proves inertia additivity. In the archived block, \(A=-C_{\rm up}\), \(B=I\), and \(D=K_{\rm lo}-10^{-3}I\); its remaining block is \(K_{\rm lo}-10^{-3}I+C_{\rm up}^{-1}\). The first 24 negative pivots certify \(C_{\rm up}>0\) in each parity block. Subtracting these 24 negative directions from the recorded full-block inertias gives the stated finite count. This argument requires no inaccessible matrix theorem.
+
+The distinct item being preserved is the fully specified N = 3 matrix and enclosure input, including the mixed 2/3 overlap paths, positive log-linear integration bound, rational comparison margins and original replay program. It is an archived application of these established methods, not a new inertia algorithm. The finite reasoning above does not establish the whole-line operator dependencies listed earlier, and no new run was made.
+
+\subsection{Preservation judgment}\label{preservation-judgment}
+
+The existing code is fully specified and independently replayable; it is not merely a table of uncertified eigenvalues. The finite certificate is preserved here for its auxiliary operator and numerical certification method. The short program alone must not be described as a self-contained proof of every operator-theoretic premise. Its primary reusable content is the exact finite certificate and its one-sided enclosure method. No novelty claim, fresh run, formal verification or human refereeing is asserted.
+
+\subsection{Provenance and AI disclosure}\label{provenance-and-ai-disclosure}
+
+Recovered from \nolinkurl{research-state-updated.txt} (U, 30,601 lines through MJ104; SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}). Public comparison: \url{https://github.com/cosmosgeek0/Riemann-Hypothesis}, commit \nolinkurl{694cb43c3a1013b9f6e5c6fcc869d69100635c50}. Earlier checks and precise source locators are retained; \texttt{source\_coverage.md} in the transfer lists the additional reading and exclusions. MJ104 and the published local-energy paper are not proof inputs. No new experiment or proof search is reported; historical numerical certificates are identified separately. Priority is not asserted.
+
+\textbf{AI disclosure.} OpenAI ChatGPT assisted with recovery, proof reconstruction and review, literature comparison, drafting and compilation. This is not independent human refereeing or formal proof-assistant certification.
+
+\end{document}

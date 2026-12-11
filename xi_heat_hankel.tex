@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,longtable,array,graphicx,xcolor}
+\usepackage{fancyvrb,upquote}
+\usepackage{xurl,hyperref}
+\definecolor{linkblue}{RGB}{26,64,108}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfkeywords={Riemann xi function, Hankel determinants, complete monotonicity, finite-height zero verification},pdftitle={A size-two Hankel inequality for xi and an exact polynomial control}}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{0.2em}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTpre}{0.5em}\setlength{\LTpost}{0.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\newcommand{\passthrough}[1]{#1}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{224D}{\ensuremath{\asymp}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{202F}{\,}
+\allowdisplaybreaks[2]
+\title{A size-two Hankel inequality for xi and an exact polynomial control}
+\author{\texttt{admin@cosmosgeek.org}\\[2pt]\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F(s)=\xi(1/2+\sqrt{s})/\xi(1/2)$ and $g=F\prime/F$. The recovered argument proves $g g\prime\prime-2(g\prime)^2>0$ for all real $s\ge0$, using published finite-height zero verification and an explicit zero-count estimate, not global RH. The related positive zero heat density gives factorial-weighted moment positivity. A quartic control with nonreal zeros satisfies the same types of positivity, including every unweighted size-two test, but fails a size-four test at every shift. Complete derivations and the precise numerical hypotheses are retained; no assertion about all unweighted Hankel minors of xi is made.
+\end{abstract}
+\noindent\textbf{Keywords.} Riemann xi function, Hankel determinants, complete monotonicity, finite-height zero verification.
+
+\section{1. Statement, normalization and inputs}\label{statement-normalization-and-inputs}
+
+Use the standard entire completion \[
+\xi(w)=\tfrac12w(w-1)\pi^{-w/2}\Gamma(w/2)\zeta(w),
+\qquad F(s)=\frac{\xi(1/2+\sqrt{s})}{\xi(1/2)},\qquad g(s)=F'(s)/F(s).
+\] Evenness about \(1/2\) makes \(F\) entire and independent of the square-root choice. It is \textbf{not} the function \(\Xi(\sqrt{s})\) under the usual convention \(\Xi(t)=\xi(1/2+it)\).
+
+\textbf{Recovered theorem.} For every \(s\ge0\), \(g(s)>0\) and \[
+D(s):=g(s)g''(s)-2g'(s)^2>0.
+\tag{1}
+\] Consequently \(1/g\) is strictly concave and \[
+\begin{pmatrix}g&-g'\\-g'&g''/2\end{pmatrix}\succ0.
+\] The proof gives \(D(s)>3.95\cdot10^{-30}\) for \(0\le s\le10^6\), and \[
+D(s)>\frac{(\log s)^2}{13\,600\,000s^3}\quad(s\ge10^6).
+\tag{2}
+\] This is a deduction from two published unconditional inputs, not from global RH:
+
+\begin{itemize}
+\tightlist
+\item
+  Platt--Trudgian {[}1, Theorem 1{]}: every nontrivial zero with \(0<\gamma\le H:=3\cdot10^{12}\) is critical. Their actual verified height is \(3\,000\,175\,332\,800\).
+\item
+  Trudgian {[}2, Corollary 1{]}: with \(N(T)=\#\{\rho:\ 0<\Im\rho<T\}\), multiplicities included, \[
+  \begin{gathered}|N(T)-A(T)|\le E(T),\quad T\ge e,\\
+  A(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e}+\frac78,
+  \quad E(T)=\frac15\log T+\frac3{10}\log\log T+3,
+  \end{gathered}
+  \tag{3}
+  \] This deliberately weak envelope follows from the sharper coefficients \(0.111,0.275,2.450+0.2/T_0\) in {[}2{]}, taking \(T_0=e\). Bounds for either endpoint convention follow by one-sided limits. The original verification computations are cited, not rerun here.
+\end{itemize}
+
+We also use the classical xi functional equation, its Hadamard product and Riemann's theta integral. Their exact forms needed below are displayed, so no numerical zero table is required.
+
+\section{2. Low ordinates, counting and the product}\label{low-ordinates-counting-and-the-product}
+
+Write \(\psi(x)=\sum_{n\ge1}e^{-\pi n^2x}\). Riemann's integral gives \[
+\xi(1/2+it)=\frac12-(t^2+\tfrac14)
+\int_1^\infty\psi(x)x^{-3/4}\cos\bigl((t/2)\log x\bigr)\,dx.
+\tag{4}
+\] For \(|t|\le1\), the absolute integral is less than \[
+\sum_{n\ge1}\frac{e^{-\pi n^2}}{\pi n^2}
+<\frac{1/60}{1-1/1000}=\frac{50}{2997}<\frac1{50}.
+\] Indeed \(n^2\ge1+3(n-1)\), \(\pi>3\), \(e^3>20\), \(e^9>1000\). Hence \(\xi(1/2+it)>19/40\). Finite verification through \(H\) now excludes \textbf{all} nontrivial zeros with \(0<\gamma\le1\), including off-line zeros. This supplies the low-ordinate bound used later; it is not inferred from an unreported table.
+
+Equation (3) gives a zero with \(0<\gamma_a<40\): for example \(A(40)>39/8\), using \(2\pi<20/3\), \(e<3\), \(\log2>2/3\), whereas \(E(40)<17/4\), using \(\log40<4\) and \(\log4<3/2\). Thus \(N(40)>5/8>0\). These elementary bounds unpack the source's positive lower count; no new zero computation is involved. Also \(A'(T)>2/7\) on \([61,100]\) and \(E(100)<23/5\), so \[
+N(100)-N(61)>39\frac27-2\frac{23}5=\frac{68}{35}>0.
+\tag{5}
+\] Thus a second ordinate satisfies \(60<\gamma_b<100\); both selected zeros are critical by {[}1{]}. For the derivative estimate, use \(2\pi<7\), \(61/(2\pi)>8>e^2\); for the error use \(\log100<5\), \(\log\log100<2\).
+
+We will use the consequences \[
+N(y)\le y\log y\ (y\ge100),\qquad
+N(y)\le4+y\log(2+y)\ (y>0).
+\tag{6}
+\] For \(y\ge e\), (3) gives \(N(y)\le(y/6+1/2)\log y+31/8\), which implies both stated estimates in their ranges. For \(y<e\), (3) at \(e\) gives \(N(e)<4.075\), hence \(N(y)\le4\) by integrality. In particular \(N(100)<10^4\).
+
+Index all upper-half-plane nontrivial zeros with multiplicity by \(\rho_j=1/2+\delta_j+i\gamma_j\), \(|\delta_j|<1/2\), and put \[
+\lambda_j=(\gamma_j-i\delta_j)^2.
+\] The even centered xi function gives the genus-zero product \[
+F(s)=\prod_j(1+s/\lambda_j),\qquad
+g^{(k)}(s)=(-1)^kk!\sum_j(s+\lambda_j)^{-k-1}.
+\tag{7}
+\] The order of \(F\) is \(1/2\); alternatively (6) directly proves \(\sum_j|\lambda_j|^{-1}<\infty\). These facts justify the product and locally uniform differentiated sums. Because \(\gamma_j>1\), \(\Re\lambda_j>0\). Conjugate pairs make (7) real and each paired contribution to \(g\) positive. Thus \(g(s)>0\) on \(s\ge0\).
+
+\section{3. Paired perturbation from the real-ordinate model}\label{paired-perturbation-from-the-real-ordinate-model}
+
+Set \[
+g_0(s)=\sum_j(s+\gamma_j^2)^{-1}.
+\] All actual ordinate multiplicities remain present, including both members of an off-line pair. For \(m=1,2,3\), write \[
+f_m(d)=[s+(\gamma-id)^2]^{-m},\qquad
+f_m''(d)=\frac{2m[s-(2m+1)(\gamma-id)^2]}
+{[s+(\gamma-id)^2]^{m+2}}.
+\] For \(\gamma>H\), \(|d|\le1/2\), \(\theta=(4H^2)^{-1}\), \[
+|s+(\gamma-id)^2|\ge(1-\theta)(s+\gamma^2),
+\quad |s-(2m+1)(\gamma-id)^2|
+\le(2m+1)(1+\theta)(s+\gamma^2).
+\] The symmetric Taylor remainder cancels the first derivative and gives \[
+\left|\frac{f_m(\delta)+f_m(-\delta)}2-f_m(0)\right|
+\le \frac{m(2m+1)(1+\theta)}{4(1-\theta)^{m+2}}
+(s+\gamma^2)^{-m-1}.
+\tag{8}
+\] For \(H\ge10\) its coefficients are less than \(1,3,6\), respectively. The average in (8) is the real part of each summand. Summing over both members already counts their multiplicities, so there is no extra factor two.
+
+With \(C_0=1,C_1=3,C_2=6\), finite verification and (8) imply \[
+|g^{(k)}-g_0^{(k)}|
+\le k!C_k\sum_{\gamma_j>H}(s+\gamma_j^2)^{-k-2}
+\le\frac{C_k}{H^2}|g_0^{(k)}|\quad(k=0,1,2).
+\tag{9}
+\] From (6), Stieltjes integration, with its negative endpoint term discarded, gives for \(Y\ge100, p>1\), \[
+\sum_{\gamma_j>Y}\gamma_j^{-p}
+\le p\int_Y^\infty y^{-p}\log y\,dy
+=pY^{1-p}\left(\frac{\log Y}{p-1}+\frac1{(p-1)^2}\right).
+\tag{10}
+\] Using \(Y=H\), \(p=4,6,8\), \(\log H<30\), and the factors \(1,3,12\) from (9), we obtain uniformly on \(s\ge0\) \[
+|g-g_0|<2\cdot10^{-36},\quad
+|g'-g_0'|<5\cdot10^{-61},\quad
+|g''-g_0''|<2\cdot10^{-85}.
+\tag{11}
+\] Let \(D_0=g_0g_0''-2(g_0')^2\). If the three absolute errors are bounded by \(\varepsilon_0,\varepsilon_1,\varepsilon_2\), then \[
+|D-D_0|\le\varepsilon_0g_0''+\varepsilon_2g_0+
+\varepsilon_0\varepsilon_2+4\varepsilon_1|g_0'|+2\varepsilon_1^2.
+\tag{12}
+\] Cauchy--Schwarz gives \((g_0')^2\le g_0g_0''/2\). Inserting the relative errors (9) into (12) therefore yields \[
+|D-D_0|\le(13/H^2+15/H^4)g_0g_0''
+<2\cdot10^{-24}g_0g_0''.
+\tag{13}
+\]
+
+\section{4. Compact interval, including zero}\label{compact-interval-including-zero}
+
+Symmetrizing the absolutely convergent sums gives \[
+D_0(s)=\sum_{i,j}\frac{(\gamma_i^2-\gamma_j^2)^2}
+{(s+\gamma_i^2)^3(s+\gamma_j^2)^3}.
+\tag{14}
+\] The two ordered cross terms from (5) and \(\gamma_a<40\) imply \[
+D_0(s)\ge\frac{8\cdot10^6}{(s+1600)^3(s+10000)^3}
+>4\cdot10^{-30}\quad(0\le s\le10^6).
+\tag{15}
+\] For the last inequality both denominator bases are less than \(1.1\cdot10^6\), whose sixth power is less than \(2\cdot10^{36}\).
+
+There are fewer than \(10^4\) zeros through 100, each with \(\gamma>1\). Equation (10), now with \(Y=100\) and \(p=2,4,6\), bounds the remaining sums. Consequently \[
+g_0<10001,\quad |g_0'|<10001,\quad g_0''<20001.
+\] Equations (11)--(12) give \(|D-D_0|<5\cdot10^{-32}\), proving \(D>3.95\cdot10^{-30}\) throughout this interval, including \(s=0\).
+
+\section{5. All larger shifts}\label{all-larger-shifts}
+
+Let \(X=\sqrt{s}\ge1000\), \(L=\log X>6\). Each band \([X,2X)\), \([3X,4X)\) contains at least \(XL/20\) ordinates. Indeed, \(A'(y)>L/16\) for \(y\ge X\), since \(2\pi<7\), \(\log(2\pi)<2\). The two endpoint errors are below \(3L\): use \(E(4X)\le(L+2)/5+3L/10+3\). Thus \[
+N(2X)-N(X),\ N(4X)-N(3X)
+>XL/16-3L\ge XL/20
+\] because \(X\ge240\). The half-open convention includes exactly the intended ordinates.
+
+For \(a=(s+\gamma_i^2)^{-1}\) in the first band and \(b=(s+\gamma_j^2)^{-1}\) in the second, \[
+a\ge(5s)^{-1},\quad b\ge(17s)^{-1},\quad a-b\ge(10s)^{-1}.
+\] Their two ordered terms in (14) sum to \(2ab(a-b)^2\ge(4250s^4)^{-1}\). At least \(X^2L^2/400\) cross pairs give \[
+D_0(s)\ge\frac{L^2}{1\,700\,000s^3}.
+\tag{16}
+\]
+
+For comparison with the relative error, integration by parts and (6) give \[
+g_0=2\int_0^\infty\frac{yN(y)}{(s+y^2)^2}\,dy,
+\qquad g_0''=12\int_0^\infty\frac{yN(y)}{(s+y^2)^4}\,dy.
+\] After \(y=Xu\), use \(\log(2+Xu)\le\log(X+2)+\log(1+u)\), \(\log(X+2)\le L+2/X\), and \(\log(1+u)\le\sqrt{u}\). The last inequality follows by differentiating \(v-\log(1+v^2)\). The four needed integrals are \[
+\int_0^\infty\frac{u^2}{(1+u^2)^2}du=\frac\pi4,
+\quad\int_0^\infty\frac{u^2}{(1+u^2)^4}du=\frac\pi{32},
+\] \[
+\int_0^\infty\frac{u^{5/2}}{(1+u^2)^2}du\le\frac{16}7,
+\quad\int_0^\infty\frac{u^{5/2}}{(1+u^2)^4}du\le\frac{32}{63}.
+\] The latter estimates split at 1; the former follow from the beta integral. Thus \[
+g_0\le\frac4{X^2}+\frac2X\left[\frac\pi4(L+2/X)+\frac{16}7\right]<\frac{3L}X,
+\] \[
+g_0''\le\frac8{X^6}+\frac{12}{X^5}
+\left[\frac\pi{32}(L+2/X)+\frac{32}{63}\right]<\frac{3L}{X^5}.
+\tag{17}
+\] Both final inequalities follow already from \(X\ge1000,L>6,\pi<22/7\). Equations (16)--(17) yield \(D_0>g_0g_0''/15\,300\,000\). Therefore (13) is less than \(D_0/2\), proving (1) and the large-\(s\) bound (2). Finally \((1/g)''=-D/g^3<0\), and the displayed Hankel determinant is \(D/2>0\). This completes the recovered proof.
+
+\section{Positive zero heat density and factorial-weighted moments}\label{positive-zero-heat-density-and-factorial-weighted-moments}
+
+The earlier source block HK0--HK2 gives a related conclusion about the same function \(F\). Define \[
+ K(t)=\sum_{\gamma_j>0}e^{-\lambda_j t},\qquad
+ \lambda_j=(\gamma_j-i\delta_j)^2,\qquad t>0,
+\] with precisely the multiplicities and upper-half-plane indexing used above. In this notation the sum ranges over the same index set as (7), not over both halves of the zero set. Conjugate pairs make \(K(t)\) real. It is not an operator heat trace. The zero-count estimate (3) justifies absolute convergence for every \(t>0\).
+
+\textbf{Proposition (HK0).} For every \(t>0\), \[
+ K(t)>\frac{99}{100}e^{-1600t}.
+\tag{HK0}
+\] For this statement only finite critical-line verification through height 100 is needed, not the full height used in the size-two inequality.
+
+\textbf{Proof.} For \(Y\ge100\), Stieltjes integration and \(N(u)\le u^2\) give \[
+ \sum_{\gamma_j>Y}e^{-t\gamma_j^2}\le
+ 2t\int_Y^\infty u^3e^{-tu^2}du=(Y^2+t^{-1})e^{-tY^2}.
+\] The omitted endpoint term is nonpositive (use the right limit of the count). The corresponding absolute complex tail of \(K\) is at most this bound times \(e^{t/4}\), since \(|\delta_j|<1/2\). A critical zero of ordinate below 40 exists by the preceding counting argument and finite verification. Its term exceeds \(e^{-1600t}\).
+
+For \(0<t\le1/100\), take \(Y=1/t\); all terms of ordinate at most \(Y\) have positive real part, because their phases satisfy \(|2\gamma_j\delta_j t|\le1\). The ratio of the absolute tail to the retained lower bound is at most \[
+ R_1(t)=(t^{-2}+t^{-1})\exp\big(-t^{-1}+6401t/4\big).
+\] This function increases on the stated interval, as is seen by logarithmic differentiation. For \(t\ge1/100\), retain ordinates through 100, whose terms are positive real by finite verification. The corresponding ratio is at most \[
+ R_2(t)=(10000+t^{-1})e^{-33599t/4},
+\] which decreases. Both endpoint values are \(10100e^{-33599/400}<1/100\); for instance the exponent exceeds 20 and \(2^{20}>1010000\). These estimates prove (HK0). \(\square\)
+
+Since \(\sum_j|\lambda_j|^{-1}<\infty\) and \(\Re\lambda_j\) is comparable to \(|\lambda_j|\) (use \(\gamma_j>1\), \(|\delta_j|<1/2\)), Fubini yields the Laplace identity \[
+ g(s)=\int_0^\infty e^{-st}K(t)dt\qquad(s\ge0).
+\tag{HK1}
+\] The higher derivative interchanges follow from summable inverse powers. Thus \(g\) is strictly completely monotone in the sense \((-1)^ng^{(n)}(s)>0\) for every \(n\ge0\). Since \(F(0)=1\), integration gives \[
+ \log F(s)=\int_0^\infty(1-e^{-st})\frac{K(t)}t\,dt.
+\tag{HK2}
+\] The measure \(K(t)dt/t\) satisfies the Lévy integrability condition \(\int_0^\infty\min(1,t)K(t)dt/t<\infty\), by (HK1) at zero. Therefore \(\log F\) is a Bernstein function and \(F^{-q}\) is the Laplace transform of an infinitely divisible probability distribution on \([0,\infty)\) for every \(q>0\). The last conclusion follows directly by truncating the positive measure away from zero, forming the compound-Poisson transforms, and passing to the limit continuous at \(s=0\).
+
+At any shift \(s\ge0\) define \(m_n(s)=(-1)^ng^{(n)}(s)/n!\). Then all factorial-weighted matrices \(((i+j)!m_{i+j}(s))_{i,j<r}\) are positive definite: their quadratic forms integrate the squared modulus of a nonzero polynomial against \(e^{-st}K(t)dt\). Also \(m_n(0)>(99/100)1600^{-n-1}\). These conclusions do not remove the factorials. In particular a positive Laplace density need not itself be completely monotone; the latter is the stronger requirement that would exclude nonreal poles of a Stieltjes transform. Zhang {[}6{]} gives the all-order root-location framework; the explicit finite-height/tail argument above is the particular recovered deduction. No independent priority is claimed, including relative to work on positivity of reciprocal xi transforms. The later source block P2 supplies a control that also passes the strict size-two unweighted condition.
+
+Provenance: the existing positivity proof and its endpoint and normalization conditions are in U15305--15427, with the subsequent factorial distinction and countermodels in U15428--15471. The remaining all-order and gamma-quotient targets are not asserted. The earlier checkpoint explicitly distinguishes the zero-density sum from a theta-operator trace. All low-zero hypotheses are inherited from the published verification cited in the main theorem, not from a newly performed experiment.
+
+\section{6. Prior comparison and exact limits}\label{prior-comparison-and-exact-limits}
+
+A targeted comparison found a direct overlapping \textbf{unrefereed primary claim} in the GettysburgResearch/riemann repository {[}3{]}. Its L-92103 defines \(p(t)=[\xi'/\xi](1/2+\sqrt{t})/\sqrt{t}=2g(t)\) and asserts \(pp''-2(p')^2\ge0\) on \(t>1/4\). This is exactly the non-strict form of (1) there, since its left side is \(4D(t)\). Its proof assembles positive reciprocal-concave blocks by assigning parts of a verified low-zero contribution to high off-line pairs. The original file explicitly labels completion as proposed, requiring review. The later correction {[}4, §3{]} repairs multiplicity/exhaustion issues and retains a conditional source theorem, with the actual-xi source inputs still to attach. These files were read; their underlying absorption/budget lemmas were not independently certified in this audit. They are evidence of overlap, not imported proof authority. Our proof above is independent of them and preserves its strict quantitative statement for every \(s\ge0\). \textbf{No novelty or priority claim is made.}
+
+Sra {[}5, Theorem 1.2{]} concerns logarithmic concavity/Pólya-frequency properties of densities whose Laplace transforms are \(1/F\). Its matrix objects differ from the factorial-divided derivatives of \(F'/F\) here; this recovery did not establish a deduction of (1) from that theorem. Zhang {[}6, Lemmas 2--3 and Theorem 1{]} supplies an all-order heat-kernel/root-location framework, not this specific verified-height calculation. These comparisons do not constitute an exhaustive priority search.
+
+The result proves only the unweighted size-two Hankel inequality. It supplies no higher-order moment positivity, Stieltjes representation or zero-location conclusion. The companion exact P2 quartic has the same size-two positivity at every shift but nonreal zeros, which concretely prevents that substitution.
+
+\section{References and derivation locator}\label{references-and-derivation-locator}
+
+{[}1{]} D. Platt and T. Trudgian, \emph{The Riemann hypothesis is true up to \(3\cdot10^{12}\)}, arXiv:2004.09765v1, Theorem 1. \url{https://arxiv.org/pdf/2004.09765}
+
+{[}2{]} T. Trudgian, \emph{An improved upper bound for the argument of the Riemann zeta-function on the critical line II}, arXiv:1208.5846v2, Corollary 1. \url{https://arxiv.org/pdf/1208.5846}
+
+{[}3{]} GettysburgResearch/riemann, L-92103, \emph{The actual-Xi reciprocal Clark coordinate is concave through order three}, created 13 August 2026, commit \nolinkurl{880d14cb4bcb}, blob \nolinkurl{c9e68507e9d2e7e1e7b156eaab70ce7dc1d6d521}. \url{https://github.com/GettysburgResearch/riemann/blob/880d14cb4bcb/claims/lemmas/L-92103-the-actual-xi-reciprocal-clark-coordinate-is-concave-through-order-three.md}
+
+{[}4{]} Same repository, \emph{Corrected mathematical state}, \nolinkurl{research/integrated/2026-09-06/MATHEMATICS.md}, §3, accessed 11 December 2026. \url{https://github.com/GettysburgResearch/riemann/blob/main/research/integrated/2026-09-06/MATHEMATICS.md}
+
+{[}5{]} S. Sra, \emph{On some positivity properties of the Riemann Xi function}, v3, 2 November 2026, Theorem 1.2. \url{https://suvrit.github.io/papers/riem-xi/riem-xi-v3.pdf}
+
+{[}6{]} R. Zhang, \emph{On certain genus 0 entire functions}, arXiv:2206.05104v8, 24 December 2023. \url{https://arxiv.org/pdf/2206.05104}
+
+Primary PDFs {[}1{]}, {[}2{]}, {[}5{]}, {[}6{]} were accessible and relevant statements read; the notebook's arXiv HTML endpoints were inaccessible. {[}3{]} was recovered through the GitHub file connector after ordinary web retrieval failed; {[}4{]} was readable directly. No unavailable dependency is silently counted as a checked proof.
+
+Private source U: 30,601 lines, SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}. Definition/product/count antecedents: U15305--15333. Complete H2 argument: \textbf{U15610--15726}. The adjacent limitation/control is U15728--15763. No later retraction was found in the source-index/correction audit. The localized Möbius manuscript and three applications at the earlier commit \nolinkurl{8498eec2d3d631b1c55019608547f8eda66d773f} did not contain H2; the current repository includes its worked Markdown proof.
+
+\section{Exact quartic control}\label{exact-quartic-control}
+
+The notation in this part is independent of the preceding xi argument.
+
+\subsection{Result and purpose}\label{result-and-purpose}
+
+Put \[
+P(s)=(s+1)(s+10)((s+5)^2+1)
+=s^4+21s^3+146s^2+386s+260,\qquad
+q(s)=P'(s)/P(s).
+\] For \(s\ge0\), set \[
+m_n(s)=\frac{(-1)^n q^{(n)}(s)}{n!},\qquad
+H_r(s)=(m_{i+j}(s))_{0\le i,j<r}.
+\]
+
+This explicit polynomial has all the following properties:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(P(s)/260\) has positive coefficients and equals one at zero.
+\item
+  Its logarithm is a Bernstein function: it is nonnegative and its derivative is completely monotone.
+\item
+  Every factorial-weighted Hankel matrix \(((i+j)!\,m_{i+j}(s))\) is positive definite, for every size and every \(s\ge0\).
+\item
+  \(H_2(s)\) is positive definite for every \(s\ge0\).
+\item
+  \(H_4(s)\) has negative determinant for every \(s\ge0\).
+\end{enumerate}
+
+Thus positive coefficients, a Bernstein logarithm, all factorial-weighted moment tests, and even the unweighted size-two test at every nonnegative shift do not imply real negative zeros or all unweighted Hankel inequalities. The explicitly visible nonreal zeros are \(-5\pm i\).
+
+This is a reusable falsifying control, not a new general moment theorem and not a counterexample to any statement about the actual xi function.
+
+\subsection{Positive Laplace density and weighted Hankel matrices}\label{positive-laplace-density-and-weighted-hankel-matrices}
+
+Direct partial fractions give \[
+q(s)=\frac1{s+1}+\frac1{s+10}
++\frac{2(s+5)}{(s+5)^2+1}
+=\int_0^\infty e^{-st}K(t)\,dt,
+\] \[
+K(t)=e^{-t}+e^{-10t}+2e^{-5t}\cos t.
+\]
+
+For \(0\le t\le(\log2)/4\), \(\cos t>0\). For \(t\ge(\log2)/4\), \(e^{-t}\ge2e^{-5t}\), so \(K(t)\ge e^{-10t}>0\). Thus \(K\) is strictly positive for all \(t\ge0\). Its exponential decay justifies every differentiation below, and gives \[
+(-1)^nq^{(n)}(s)=\int_0^\infty t^n e^{-st}K(t)\,dt>0.
+\]
+
+Since \(P/260\) is increasing on the nonnegative axis and equals one at zero, \(\log(P/260)\ge0\); the preceding formula proves the Bernstein property directly from its definition.
+
+For a nonzero polynomial \(p(t)=\sum_{j=0}^{r-1}c_jt^j\), \[
+\sum_{i,j=0}^{r-1}c_i\overline{c_j}(i+j)!\,m_{i+j}(s)
+=\int_0^\infty |p(t)|^2e^{-st}K(t)\,dt>0.
+\] This proves every weighted assertion, without treating factorial removal as a valid operation.
+
+\subsection{Exact all-shift size-two certificate}\label{exact-all-shift-size-two-certificate}
+
+Differentiating \(q=P'/P\) and simplifying gives \[
+q q''-2(q')^2=\frac{R(s)}{P(s)^3},
+\] \[
+R=P(P'P'''-2(P'')^2)+P''(P')^2,
+\] where \[
+\begin{aligned}
+R(s)={}&11814912+11257872s+4450992s^2+953752s^3\\
+&+121212s^4+9000s^5+310s^6.
+\end{aligned}
+\] Every coefficient is strictly positive. Hence \(q>0\) and \[
+\det H_2(s)=\frac12 q(s)q''(s)-(q'(s))^2
+=\frac{R(s)}{2P(s)^3}>0.
+\] This proves positive definiteness of \(H_2(s)\) at every nonnegative shift. It also proves strict concavity of \(1/q\), since \[
+(1/q)''=-\frac{q q''-2(q')^2}{q^3}<0.
+\]
+
+\subsection{Exact all-shift size-four obstruction}\label{exact-all-shift-size-four-obstruction}
+
+Let \[
+x_1=\frac1{s+1},\quad x_2=\frac1{s+10},\quad
+x_3=\frac1{s+5+i},\quad x_4=\frac1{s+5-i}.
+\] Then \(m_n(s)=\sum_{j=1}^4x_j^{n+1}\). With \(V_{ij}=x_j^i\), \(0\le i\le3\), this gives \[
+H_4=V\operatorname{diag}(x_1,x_2,x_3,x_4)V^{\mathsf T},
+\qquad
+\det H_4=\left(\prod_jx_j\right)\prod_{i<j}(x_i-x_j)^2.
+\]
+
+The product of the \(x_j\) is positive, and \(x_1,x_2\) are distinct positive real numbers. For \(a=1,2\), the two factors involving \(x_a\) and the conjugate pair combine into \(|x_a-x_3|^4>0\). The remaining factor is \((x_3-x_4)^2=-4(\operatorname{Im}x_3)^2<0\). Therefore \(\det H_4(s)<0\) for every \(s\ge0\).
+
+At \(s=0\), the exact determinant values recorded in the original example are \[
+\det H_2(0)=\frac{92304}{274625},\qquad
+\det H_3(0)=\frac{49247}{1485172000},\qquad
+\det H_4(0)=-\frac{23409}{29703440000000}.
+\] They are reproducible by rational arithmetic from \[
+m_n(0)=1+10^{-n-1}+2\operatorname{Re}(5+i)^{-n-1}.
+\] For example the last determinant factors exactly as \[
+-\frac1{260}\frac{81}{100}\frac{289}{676}
+\frac1{10000}\frac1{169}.
+\] The size-three value follows from the same Vandermonde formula summed over the four three-element subsets. The three contributions, combining the two conjugate subsets, have common denominator \(74258600000\) and numerators \(9687519,-7225000,-169\).
+
+These formulas supply all inputs needed for an independent replay; no decimal approximation or zero table is needed.
+
+\subsection{Primary comparison and scope}\label{primary-comparison-and-scope}
+
+Ruiming Zhang, \emph{On certain genus 0 entire functions}, arXiv:2206.05104v8, 24 December 2023, \href{https://arxiv.org/pdf/2206.05104}{primary PDF}, Lemmas 2--3 and Theorem 1, supplies the relevant classical distinction: the logarithmic derivative has a heat-kernel representation, while negative-real root location is characterized by the appropriate \textbf{all-order} complete-monotonicity conditions. In particular Lemma 3 concerns complete monotonicity of the heat kernel itself, not merely its positivity.
+
+The primary PDF and those precise statements were accessible and reread in this recovery. The HTML URL recorded in the notebook was inaccessible. This quartic does not contradict Zhang's all-order theorem: it has a positive heat kernel, but its logarithmic derivative has nonreal poles and its size-four unweighted moment matrix fails. The Gram and Vandermonde arguments here are elementary moment algebra. No claim that this particular quartic is historically new is made.
+
+The unweighted matrices must not be confused with the factorial-weighted matrices, nor with unrelated Jensen polynomials. The note gives a concrete test fixture for checking such distinctions; it establishes no new zero-location statement for zeta.
+
+\subsection{Derivation locator}\label{derivation-locator}
+
+The source is the complete updated snapshot U, 30,601 lines, SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}:
+
+\begin{itemize}
+\tightlist
+\item
+  U15428--15471: the earlier quartic control for factorial removal and its scope.
+\item
+  U15610--15726: the actual xi all-shift size-two inequality which motivated this stronger control.
+\item
+  \textbf{U15728--15763: the exact polynomial, numerator, determinant values, heat positivity and scope used here.}
+\item
+  U15819--15829: the following correction checkpoint retains the distinction between the low-order test and the missing all-order assertion.
+\end{itemize}
+
+The whole snapshot was searched for later references to this example, its displayed coefficients and its named test. No later retraction was found. Subsequent Gaussian-prime and Mellin discussions do not replace this exact finite calculation. The public Möbius manuscript and the three worked applications at repository commit 8498eec2d3d631b1c55019608547f8eda66d773f do not contain this control.
+
+\subsection{Provenance and AI disclosure}\label{provenance-and-ai-disclosure}
+
+Recovered from \nolinkurl{research-state-updated.txt} (U, 30,601 lines through MJ104; SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}). Public comparison: \url{https://github.com/cosmosgeek0/Riemann-Hypothesis}, commit \nolinkurl{694cb43c3a1013b9f6e5c6fcc869d69100635c50}. Earlier checks and precise source locators are retained; \texttt{source\_coverage.md} in the transfer lists the additional reading and exclusions. MJ104 and the published local-energy paper are not proof inputs. No new experiment or proof search is reported; historical numerical certificates are identified separately. Priority is not asserted.
+
+\textbf{AI disclosure.} OpenAI ChatGPT assisted with recovery, proof reconstruction and review, literature comparison, drafting and compilation. This is not independent human refereeing or formal proof-assistant certification.
+
+\end{document}

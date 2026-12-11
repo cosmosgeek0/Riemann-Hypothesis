@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,longtable,array,graphicx,xcolor}
+\usepackage{fancyvrb,upquote}
+\usepackage{xurl,hyperref}
+\definecolor{linkblue}{RGB}{26,64,108}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfkeywords={fractional-part kernels, Mobius dilation, Davenport identity, Hilbert-Schmidt operators, injectivity},pdftitle={Möbius dilation of the centered product kernel and the distinct ratio kernel}}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{0.2em}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTpre}{0.5em}\setlength{\LTpost}{0.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\newcommand{\passthrough}[1]{#1}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{224D}{\ensuremath{\asymp}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{202F}{\,}
+\allowdisplaybreaks[2]
+\title{Möbius dilation of the centered product kernel and the distinct ratio kernel}
+\author{\texttt{admin@cosmosgeek.org}\\[2pt]\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the centered product kernel $1/2-\{1/(xy)\}$ on $L^2(0,1)$, a Möbius dilation converges in Hilbert--Schmidt norm to a sine kernel. We give squared-error bounds of orders $1/(N\log N)$ and $1/N$, and a Fourier support argument proving injectivity of both the sine and product operators. The ratio kernel has a different adjoint composition, with a rank-one arithmetic term; only its adjoint injectivity is concluded. Further exact dilation norms and conditional eigenfunction identities are recorded. The arguments use classical Fourier and spectral theory and establish no claim about the locations of zeta zeros.
+\end{abstract}
+\noindent\textbf{Keywords.} fractional-part kernels, Mobius dilation, Davenport identity, Hilbert-Schmidt operators, injectivity.
+
+\section{1. Definitions and statement}\label{definitions-and-statement}
+
+Let \(\mu\) be the ordinary Möbius function, let \(\psi(t)=\{t\}-1/2\), and use Lebesgue measure throughout. Values at integer arguments do not affect any \(L^2\) statement. On \(\mathcal H=L^2(0,1)\), define \[
+(Tf)(x)=\int_0^1\left(\frac12-\left\{\frac1{xy}\right\}\right)f(y)\,dy,
+\quad
+(Sf)(x)=\frac1\pi\int_0^1\sin\left(\frac{2\pi}{xy}\right)f(y)\,dy,
+\] \[
+(D_Ng)(x)=\sum_{n\le N}\frac{\mu(n)}n g(x/n).
+\] These are well-defined bounded operators for each integer \(N\ge1\). In particular, \[
+\|g(\,\cdot/n)\|_2^2
+=n\int_0^{1/n}|g(u)|^2du\le n\|g\|_2^2,
+\qquad \|D_N\|\le\sum_{n\le N}n^{-1/2}\le2\sqrt N.
+\] The kernels of \(T,S\) are bounded, so both are Hilbert--Schmidt.
+
+\textbf{Proposition.} There are absolute \(c,C>0\) such that, for all sufficiently large integers \(N\), \[
+\frac{c}{N\log N}\le \|D_NT-S\|_{\rm HS}^2\le\frac CN.
+\tag{1}
+\] Consequently \[
+\lim_{N\to\infty}\frac{\log\|D_NT-S\|_{\rm HS}}{\log N}=-\frac12.
+\tag{2}
+\] Moreover \(S\) and \(T\) are injective. Hence \(T\), which is compact and self-adjoint, has dense range and its nonzero-eigenvalue eigenfunctions span a dense subspace of \(L^2(0,1)\).
+
+The logarithmic gap in (1) is retained. This proposition gives no lower bound for the operator norm of \(D_NT-S\), no rate on an individually chosen vector stronger than the displayed norm bound, and no bounded inverse for \(T\).
+
+\section{2. Periodic covariance and an explicit error estimate}\label{periodic-covariance-and-an-explicit-error-estimate}
+
+The sine series \[
+\psi(t)=-\frac1\pi\sum_{k\ge1}\frac{\sin(2\pi kt)}k
+\] converges in \(L^2(0,1)\). If \(n=da,m=db\), where \((a,b)=1\), orthogonality shows that only frequencies with indices \(bj,aj\) match. Thus \[
+\int_0^1\psi(nt)\psi(mt)\,dt
+=\frac{\gcd(n,m)^2}{12nm}.
+\tag{3}
+\]
+
+Put \(F_N(t)=\sum_{n\le N}\mu(n)\psi(nt)/n\). For \(M>N\), (3) gives \[
+\begin{aligned}
+\|F_M-F_N\|_2^2
+&\le\frac1{12}\sum_{n,m>N}\frac{\gcd(n,m)^2}{n^2m^2}\\
+&\le\frac C N\sum_{a,b\ge1}\frac{\min(a,b)}{a^2b^2}
+\le\frac{C'}N.
+\end{aligned}
+\tag{4}
+\] In the middle inequality write \(n=da,m=db\) and use \(\sum_{d>N/\min(a,b)}d^{-2}\le C\min(a,b)/N\), which also holds when that threshold is less than one. The last double sum converges: on \(a\le b\), it is bounded by \(\sum_a a^{-1}\sum_{b\ge a}b^{-2}\ll\sum_a a^{-2}\).
+
+The sine coefficient of \(F_N\) at positive integer frequency \(k\) is \[
+-\frac1{\pi k}\sum_{\substack{n\mid k\\n\le N}}\mu(n).
+\] For \(N\ge k\) this is \(-1/\pi\) if \(k=1\), and zero otherwise. Its mean and cosine coefficients vanish. Completeness of the trigonometric basis identifies the \(L^2\) limit in (4), so \[
+\left\|F_N+\frac{\sin(2\pi\,\cdot)}\pi\right\|_2^2\le\frac CN.
+\tag{5}
+\] This proof of the upper bound requires neither the prime number theorem nor any assertion about zeta zeros.
+
+For a prime \(p\in(N,2N]\), only the divisor 1 occurs in the coefficient sum. Thus the error in (5) has sine coefficient \(-1/(\pi p)\). Parseval and the ordinary prime number theorem give \[
+\left\|F_N+\frac{\sin(2\pi\,\cdot)}\pi\right\|_2^2
+\ge\frac1{2\pi^2}\sum_{N<p\le2N}p^{-2}
+\gg\frac1{N\log N}.
+\tag{6}
+\] This is the only prime-counting input to (1): the prime number theorem in the form \(\pi(x)\sim x/\log x\), hence \(\pi(2N)-\pi(N)\sim N/\log N\), and the elementary inequality \(p^{-2}\ge(2N)^{-2}\) on this interval. A precise primary proof reference is given below.
+
+\section{3. Exact transfer to the product kernel}\label{exact-transfer-to-the-product-kernel}
+
+The kernel of \(D_NT-S\) is \[
+E_N(1/(xy)),\qquad
+E_N(t)=-F_N(t)-\frac{\sin(2\pi t)}\pi.
+\] For any measurable periodic \(Q\in L^2(0,1)\), a change of variables gives \[
+\begin{aligned}
+\int_0^1\!\int_0^1 |Q(1/(xy))|^2\,dx\,dy
+&=\int_1^\infty |Q(t)|^2\frac{\log t}{t^2}\,dt\\
+&=\int_0^1 |Q(u)|^2w(u)\,du,
+\end{aligned}
+\tag{7}
+\] \[
+w(u)=\sum_{j\ge1}\frac{\log(j+u)}{(j+u)^2}.
+\] The first equality can be obtained by \(x=e^{-a},y=e^{-b}\), then integrating over \(a+b\). Tonelli justifies both equalities for nonnegative integrands. For \(0\le u\le1\), \[
+\frac{\log2}{9}\le w(u)\le
+\sum_{j\ge1}\frac{\log(j+1)}{j^2}<\infty;
+\tag{8}
+\] the lower bound is the \(j=2\) term. Combining (5)--(8) proves (1), and taking logarithms proves (2).
+
+\section{4. Injectivity from a support gap}\label{injectivity-from-a-support-gap}
+
+Suppose \(Sf=0\). Put \(g(v)=f(1/v)/v^2\) for \(v\ge1\), and \(g(v)=0\) for \(0<v<1\). Then \[
+\int_1^\infty|g(v)|dv=\int_0^1|f(y)|dy<\infty,\qquad
+\int_1^\infty|g(v)|^2dv=\int_0^1y^2|f(y)|^2dy<\infty.
+\] Let \(A(\omega)=\int_1^\infty g(v)\sin(2\pi\omega v)\,dv\). It is continuous, and \(Sf(x)=A(1/x)/\pi\). Hence \(A(\omega)=0\) for every \(\omega\ge1\); continuity upgrades the almost-everywhere assertion after the change of variables. Oddness gives the same conclusion for \(\omega\le-1\).
+
+Let \(G\) be the odd extension of \(g\) to \(\mathbb R\). Its Fourier transform with convention \(e^{-2\pi i\omega v}\) is \(-2iA(\omega)\), and is supported in \([-1,1]\). It is in \(L^2\), therefore also \(L^1\) on that compact interval. Fourier inversion defines an entire function \[
+G_{\rm ent}(z)=\int_{-1}^1\widehat G(\omega)e^{2\pi i\omega z}\,d\omega
+\] equal to \(G\) almost everywhere on the real line. Since \(G=0\) on \((-1,1)\), continuity makes \(G_{\rm ent}\) zero on that entire interval. The identity theorem gives \(G=0\), hence \(f=0\).
+
+If \(Tf=0\), the upper bound in (1) implies \(Sf=\lim_ND_NTf=0\); injectivity of \(S\) gives \(f=0\). The spectral consequences follow from compact self-adjoint spectral theory.
+
+\section{5. Published comparison and exact limits}\label{published-comparison-and-exact-limits}
+
+The periodic identity underlying (5) is Davenport's classical identity. The exact covariance (3) is printed in:
+
+P. Codecà and N. Taddia, \emph{\(L^2\) expansions in series of fractional parts}, Rendiconti del Seminario Matematico, Università e Politecnico di Torino \textbf{60} (2002), no. 1, 17--32. The introduction, printed pp.17--18, records the Davenport identity and an \(O(\log N/N)\) squared \(L^2\) error; formula (11), printed p.21, records precisely (3). Primary PDF: \url{https://emis.de/ft/46932}. These passages were read during the earlier preservation review. The \(O(1/N)\) estimate here is the elementary tail summation (4) applied to that published covariance. No assertion that it is a new best-known estimate is made.
+
+The precise product kernel is equation (1.1) of:
+
+N. Watt, \emph{On eigenfunctions of the kernel \(1/2+\lfloor1/(xy)\rfloor-1/(xy)\)}, arXiv:1912.01716v1, 3 December 2019, \url{https://arxiv.org/pdf/1912.01716v1}. Equation (1.4), printed pp.2--3, chooses a maximal orthonormal system \textbf{among nonzero-eigenvalue eigenfunctions}. It does not establish completeness in the whole ambient \(L^2\) space. Theorem 4.16, printed p.42, expands the particular range element \(P=-\lambda TQ\), defined in (4.34); such range expansions also hold for a compact self-adjoint operator with nontrivial nullspace.
+
+The sharper comparison is N. Watt, \emph{On eigenvalues of the same kernel, II}, arXiv:1812.01039v2, 24 August 2023, \url{https://arxiv.org/pdf/1812.01039v2}, \textbf{Corollary 4.5, printed p.19}. For Watt's operator \(B_K=T\), it proves noninvertibility and the dichotomy \(\dim\ker T\in\{0,\infty\}\); it does not select the zero-dimensional alternative. This follows there from the compact Hankel criterion in Theorem 4.3, attributed to Megretskii--Peller--Treil. Thus injectivity here is not merely a restatement of that corollary. Once injectivity is supplied, completeness follows by compact self-adjoint spectral theory; it is not a separate new spectral method.
+
+Both complete PDF texts were searched for injectivity, nullspace/\texttt{ker}, completeness, orthonormality, Davenport, Möbius, dilation and sine-transform terminology, and the neighboring relevant statements were read. The older arXiv:1812.01039v1 text was also checked for these terms. No Möbius-to-sine reduction or assertion of injectivity was located in these sources. Targeted literature searches did not identify an earlier instance of this exact product-kernel reduction. This establishes the specific comparisons just given, not an exhaustive claim of originality. The approximation comes from the classical periodic identity through (7); the injectivity argument is the classical Fourier support-gap argument written out in Section 4.
+
+For the sole prime-counting input in (6), a precise primary reference is D. J. Newman, \emph{Simple analytic proof of the prime number theorem}, The American Mathematical Monthly \textbf{87} (1980), no. 9, 693--696, DOI: \url{https://doi.org/10.1080/00029890.1980.11995126}, JSTOR 2321853. The introduction on p.693 states the standard form \(\pi(N)\sim N/\log N\) and distinguishes the two proofs; the concluding page is p.696. The scanned primary article was accessible through the university mirror \url{https://www.math.stonybrook.edu/~moira/mat331-spr10/papers/1980\%20NewmanSimple\%20Analytic\%20Proof\%20of\%20the.pdf}; these pages were inspected. Direct access to the publisher's landing page failed during the earlier preservation review. This access limitation affects no unproved input beyond the explicitly cited classical theorem.
+
+The concrete application retained here is the Möbius-dilation approximation to this particular product kernel, with its exact pullback measure and its exact limiting power exponent (2). No optimal logarithmic factor or asymptotic equivalent in (1) is asserted. It is distinct from the already public local Dirichlet-polynomial energy theorem and from the three already public worked applications.
+
+The ratio kernel \(\{\theta/y\}\) is a different operator. No assertion about its own injectivity follows from the product-kernel proof; the separate ratio section below establishes adjoint injectivity only. Even though \(T\) has dense range, the bound for \(D_NT\) controls a preimage norm; it does not imply that \(D_N\) is uniformly bounded. The notebook records further quantitative limitations in SQ101 and SQ105--SQ114, which remain compatible with this proposition.
+
+\section{Further identities and limitations}\label{further-identities-and-limitations}
+
+\subsection{Dilation norms and eigenfunction probes}\label{dilation-norms-and-eigenfunction-probes}
+
+The Hilbert--Schmidt limit concerns a composition, not the dilation operators in isolation. In fact their norms have an exact formula (SQ101): \[
+ \|D_N\|=\sup_{t\in\mathbb R}\left|\sum_{n\le N}\mu(n)n^{-1/2+it}\right|
+ =\sum_{n\le N}\frac{\mu(n)^2}{\sqrt n}
+ \sim \frac{2\sqrt N}{\zeta(2)}.
+\] To see this, the unitary map \(f\mapsto e^{-u/2}f(e^{-u})\), \(u\ge0\), takes \(D_N\) to \(\sum_{n\le N}\mu(n)n^{-1/2}g(u+\log n)\). The upper norm is bounded by the full-line Fourier multiplier norm, by extending by zero and restricting the output. For fixed \(N,t\), the normalized plane wave on \([0,L]\), followed by restriction to \([0,L-\log N]\), gives the reverse bound as \(L\to\infty\). The logarithms of the primes up to \(N\) are rationally independent by unique factorization. The continuous Kronecker approximation theorem therefore permits all their phases to approach \(-1\), which aligns every squarefree term. The triangle inequality supplies the opposite inequality. Finally the elementary squarefree count follows by expanding \(\mu(n)^2=\sum_{d^2\mid n}\mu(d)\), giving \(\sum_{n\le X}\mu(n)^2=X/\zeta(2)+O(\sqrt X)\); partial summation proves the asymptotic. No bounded observation interval for the multiplier supremum is asserted.
+
+There is also an exact pointwise transform for an individual nonzero-eigenvalue eigenfunction (SQ102). Use Watt's convention \(\phi=\lambda T\phi\); \(\lambda\) is the reciprocal of the operator eigenvalue. Suppose \(\phi\) is locally absolutely continuous on \((0,1]\), \(\phi(y)=O_\phi(y)\) near zero and \(y\phi'(y)\in L^2(0,1)\). These are the regularity inputs attributed in the source to Watt's Lemma 3.4 and Theorems 3.2, 4.1, 4.11 and 5.11; the following implication is stated with those hypotheses explicitly, rather than relying on a new verification of his regularity results. Extend \(\phi\) for \(x>0\) by \(\widetilde\phi(x)=\lambda\int_0^1[-\psi(1/(xy))]\phi(y)\,dy\). If \(B_2\) denotes the periodic second Bernoulli polynomial and \(q(y)=(y^2\phi(y))'\), then \(q\in L^1\) and integration by parts gives \[
+\widetilde\phi(x/n)=\frac{\lambda x}{2n}\left[\phi(1)B_2(n/x)-\int_0^1q(y)B_2(n/(xy))\,dy\right].
+\] Here \(B_2'=2\psi\) almost everywhere and the endpoint at zero vanishes. In particular \(\widetilde\phi(x/n)=O_\phi(x/n)\). The absolutely convergent Fourier series of \(B_2\), with coefficients \(1/(\pi^2 k^2)\) on the cosine terms, gives by divisor inversion \[
+\sum_{n\ge1}\frac{\mu(n)}{n^2}B_2(n\theta)=\frac{\cos(2\pi\theta)}{\pi^2}.
+\] Apply this under the integral above and integrate by parts again. The absolutely convergent probe is \[
+P_\phi(x):=\sum_{n\ge1}\frac{\mu(n)}n\widetilde\phi(x/n)
+=\frac{\lambda}{\pi}\int_0^1\phi(y)\sin(2\pi/(xy))\,dy.
+\] For \(b(v)=\phi(1/v)/v^2\) supported on \([1,\infty)\), sine Plancherel in the \(2\pi\)-frequency convention has factor \(1/4\). Changing \(x=1/u\) proves \[
+\int_0^\infty|P_\phi(x)|^2\frac{dx}{x^2}
+=\frac{|\lambda|^2}{4\pi^2}\int_0^1 y^2|\phi(y)|^2dy.
+\] This is a vector-specific identity, with its eigenvalue dependence retained.
+
+\subsection{The ratio kernel: a different composition and a rank-one term}\label{the-ratio-kernel-a-different-composition-and-a-rank-one-term}
+
+Define on \(L^2(0,1)\) \[
+ (Af)(\theta)=\int_0^1\{\theta/y\}f(y)\,dy,\quad
+ (Jf)(\theta)=\int_0^1 f(y)\,dy,\quad
+ (S_{\rm rat}f)(\theta)=\frac1\pi\int_0^1\sin(2\pi\theta/y)f(y)\,dy.
+\] The adjoint of the dilation is \((D_N^*f)(y)=\sum_{n\le N,\,ny\le1}\mu(n)f(ny)\), with no factor \(1/n\). Substitution in the integral for \(AD_N^*\) gives the kernel \(\sum_{n\le N}\mu(n)\{n\theta/y\}/n\). Set \[
+ m_N=\sum_{n\le N}\frac{\mu(n)}n,\qquad q_N(t)=F_N(t)+\frac{\sin(2\pi t)}\pi.
+\] Then the exact composition error is \[
+ AD_N^*+S_{\rm rat}=\tfrac12m_N J+Q_N,
+\] where \(Q_N\) has kernel \(q_N(\theta/y)\). In particular, the limiting sine operator has the opposite sign to that in the product-kernel formula. For a periodic function \(H\in L^2(0,1)\), substituting \(\theta=ty\) gives \[
+\begin{split}
+\int_0^1\int_0^1 |H(\theta/y)|^2d\theta\,dy
+&=\tfrac12\int_0^\infty |H(t)|^2\min(1,t^{-2})dt\\
+&=\int_0^1|H(u)|^2W(u)du,\quad
+W(u)=\tfrac12+\tfrac12\sum_{j\ge1}(j+u)^{-2}.
+\end{split}
+\] Thus \(1/2\le W\le(1+\zeta(2))/2\). Since \(q_N\) has mean zero in the unweighted periodic space, \[
+\frac{m_N^2}{8}+\frac12\|q_N\|_2^2\le\|AD_N^*+S_{\rm rat}\|_{\rm HS}^2
+\le\frac{1+\zeta(2)}2\left(\frac{m_N^2}4+\|q_N\|_2^2\right).
+\] The weighted cross term itself need not vanish. The periodic bounds in Section 2 yield, for all sufficiently large \(N\), \[
+ c\big(m_N^2+(N\log N)^{-1}\big)\le\|AD_N^*+S_{\rm rat}\|_{\rm HS}^2\le C(m_N^2+N^{-1}).
+\] Classically \(m_N\to0\) (NIST DLMF 27.11.14), so the composition converges unconditionally. An all-cutoff \(O_\epsilon(N^{-1/2+\epsilon})\) rate for every \(\epsilon>0\) would require precisely the stronger weighted Mertens estimate \(m_N=O_\epsilon(N^{-1/2+\epsilon})\). That estimate is equivalent to the ordinary Mertens criterion for RH: the forward direction uses \(M(N)=N m_N-\int_1^N m_{\lfloor u\rfloor}du\); the reverse uses \(m_N=M(N)/N-\int_N^\infty M(u)u^{-2}du\), valid with the classical vanishing limit. No such rate is asserted here.
+
+Taking adjoints proves \(D_N A^*\to-S_{\rm rat}^*\). The latter is injective: the sine transform of an \(L^1\) function supported on \([0,1]\) is entire, so vanishing for real frequencies at least one forces it to vanish identically, and odd-extension Fourier uniqueness then gives the zero function. Consequently \(\ker A^*=\{0\}\) and \(\operatorname{Ran}A\) is dense. This is \textbf{adjoint} injectivity only. For the centered ratio operator \(A_c=A-J/2\), one has \(JD_N^*=m_NJ\) and hence \(A_cD_N^*+S_{\rm rat}=Q_N=O_{\rm HS}(N^{-1/2})\). Centering has changed the operator whose nullspace matters.
+
+For a concrete check, extend the ratio formula to \(\theta>0\). For \(\Re\rho>0,\ \rho\ne1\), \[
+\begin{split}
+\int_0^1\{\theta/y\}y^{\rho-1}dy
+={}&\frac{\theta}{\rho-1}-\frac{\theta^\rho\zeta(\rho)}\rho\\
+&+\frac1\rho\sum_{n\le\theta}[(\theta/n)^\rho-1].
+\end{split}
+\] Indeed for \(\Re\rho>1\) integrate the floor sum using \(\lfloor\theta/y\rfloor=\sum_{n\ge1}1_{y\le\theta/n}\); the resulting absolutely convergent series is split at \(\theta\). The bounded fractional part gives a holomorphic integral for \(\Re\rho>0\), which justifies continuation in \(\rho\), not in \(\theta\). \textbf{Conditionally} suppose \(\rho=\beta+i\gamma\) is a nontrivial zero with \(\beta>1/2\). The nonzero vector \(u_\rho(y)=\operatorname{Im}[(\rho-1)y^{\rho-1}]\) belongs to \(L^2(0,1)\). Its uncentered ratio image is zero for \(0<\theta\le1\); for \(1<\theta<2\) it is \(\operatorname{Im}[((\rho-1)/\rho)(\theta^\rho-1)]\), with right derivative \(\gamma\) at 1. Also \(\int_0^1u_\rho=\gamma/|\rho|^2\), so \(A_cu_\rho=-\gamma/(2|\rho|^2)\) and \(Tu_\rho(1)=\gamma/(2|\rho|^2)\ne0\). Continuity on the indicated side implies nonzero product output on an interval. This conditional calculation explains the distinction without asserting existence of any off-line zero.
+
+The source comparison for the ratio formulation is J. Alcántara-Bode, 2007 paper, Theorem 1 on printed p.~9, \url{https://revistas.pucp.edu.pe/index.php/promathematica/article/download/10245/10690}. The notebook records reading the primary statement of the RH criterion for the uncentered ratio kernel and its separate adjoint assertion. This URL did not reopen in the final compilation pass. The explicit composition and conditional vector calculation above are derived directly, without using that criterion as a proof input.
+
+\subsection{A limitation of dense-range approximation}\label{a-limitation-of-dense-range-approximation}
+
+Although \(\|Tf\|_\infty\le\|f\|_2/2\), for \(0<\varepsilon<1/2\) the vector \(g(x)=x^{-\alpha}\), \(\alpha=1/2-\varepsilon\), belongs to \(L^2(0,1)\) but is unbounded and therefore outside \(\operatorname{Ran}T\). For \(R=\|f\|_2\ge2\), integration over \(x\le (R/2)^{-1/\alpha}\) gives \[
+\|g-Tf\|_2^2\ge\int_0^1(g(x)-R/2)_+^2dx
+=\frac{2\alpha^2}{(1-2\alpha)(1-\alpha)}(R/2)^{2-1/\alpha}.
+\] For \(R<2\), replace the right side by its value at 2. This is a lower bound on approximation cost. In the triangle estimates from the composition and dilation bounds, minimizing \(R+\sqrt N\|g-Tf\|_2\) gives a cost at least a constant times \(N^{1/2-\varepsilon}\). Even minimizing \(\|Sf\|_2+N^{-1/2}R+\sqrt N\|g-Tf\|_2\) gives a cost at least a constant times \(N^{1/2-2\varepsilon}\): put \(p=\varepsilon/\alpha\), balance \(N^{-r}R\) against \(\sqrt N R^{-p}\) for \(r=0,1/2\), and use the separate \(R<2\) bound. These are lower bounds on costs of these upper-bound arguments, not lower bounds on \(\|D_Ng\|\) or on Möbius sums. This is why the dense range of the product kernel cannot be used as a uniform dilation estimate.
+
+\section{6. Derivation locator}\label{derivation-locator}
+
+Exact snapshot U: research-state-updated.txt, 30,601 lines, SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}.
+
+\begin{itemize}
+\tightlist
+\item
+  U24622--24798: SQ98--SQ103, including covariance, composition, injectivity, operator-norm caveat and eigenfunction context.
+\item
+  U24799--24935: SQ104--SQ109, including the prime-coefficient lower bound, clipping limitations and distinction from the ratio kernel.
+\item
+  U24936--25058: SQ110--SQ114, retaining the ratio operator's arithmetic rank-one term and the adjoint orientation.
+\item
+  U298--302 and U482--497: navigation/current-position summaries.
+\end{itemize}
+
+The complete U snapshot was searched for SQ92--SQ114, the Davenport source, product-kernel injectivity and related correction terms. No later mathematical retraction of the retained argument was found. Later ratio-kernel and cutoff statements preserve the distinctions above. The final MJ104 external-claim section contributes no input to this deduction.
+
+\subsection{Provenance and AI disclosure}\label{provenance-and-ai-disclosure}
+
+Recovered from \nolinkurl{research-state-updated.txt} (U, 30,601 lines through MJ104; SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}). Public comparison: \url{https://github.com/cosmosgeek0/Riemann-Hypothesis}, commit \nolinkurl{694cb43c3a1013b9f6e5c6fcc869d69100635c50}. Earlier checks and precise source locators are retained; \texttt{source\_coverage.md} in the transfer lists the additional reading and exclusions. MJ104 and the published local-energy paper are not proof inputs. No new experiment or proof search is reported; historical numerical certificates are identified separately. Priority is not asserted.
+
+\textbf{AI disclosure.} OpenAI ChatGPT assisted with recovery, proof reconstruction and review, literature comparison, drafting and compilation. This is not independent human refereeing or formal proof-assistant certification.
+
+\end{document}

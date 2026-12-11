@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,longtable,array,graphicx,xcolor}
+\usepackage{fancyvrb,upquote}
+\usepackage{xurl,hyperref}
+\definecolor{linkblue}{RGB}{26,64,108}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfkeywords={profinite integers, Ramanujan sums, stationary variance, Poisson process, bounded coefficients},pdftitle={Stationary profinite Fourier energy and a bounded-coefficient crossing control}}
+\setcounter{secnumdepth}{0}
+\setlength{\parskip}{0.2em}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTpre}{0.5em}\setlength{\LTpost}{0.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\newcommand{\passthrough}[1]{#1}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{224D}{\ensuremath{\asymp}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{202F}{\,}
+\allowdisplaybreaks[2]
+\title{Stationary profinite Fourier energy and a bounded-coefficient crossing control}
+\author{\texttt{admin@cosmosgeek.org}\\[2pt]\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recover an explicit Ramanujan expansion for a profinite multiplicative product and compute its stationary variance and interval energy, including the constant $\zeta(3)/4$. Fixed conditioning and a finite-dimensional Poisson-product limit are derived with their order of limits specified. A separate deterministic bounded sequence provides a control: its harmonic sums tend to zero, are unusually small at adjacent crossings, and its ordinary partial sums are $o(N)$, but its local critical-line energy is large on specified cutoffs. These calculations do not transfer stationary information to the fixed origin or replace the arithmetic convolution identity of the Möbius function.
+\end{abstract}
+\noindent\textbf{Keywords.} profinite integers, Ramanujan sums, stationary variance, Poisson process, bounded coefficients.
+
+\section{Part I. Stationary Fourier energy}\label{part-i.-stationary-fourier-energy}
+
+\subsection{A stationary Ramanujan expansion}\label{a-stationary-ramanujan-expansion}
+
+Fix \(\epsilon>0\). Let \(F_1=\mu*\mathrm{id}_{-1}\) be Dirichlet convolution, where \(\mathrm{id}_{-1}(n)=1/n\), and put \(b_\epsilon(n)=F_1(n)n^{-\epsilon}\). On the profinite integers \(\widehat{\mathbb Z}=\prod_p\mathbb Z_p\), with Haar probability measure, define \[
+ A_\epsilon(x)=\prod_p f_{p,\epsilon}(v_p(x)),\qquad
+ f_{p,\epsilon}(v)=1-(p-1)\sum_{1\le j\le v}p^{-j(1+\epsilon)}.
+\] The convention \(v=\infty\) is allowed. The local factors lie in \((0,1]\), since their minimum is \((1-p^{-\epsilon})/(1-p^{-1-\epsilon})>0\). Finite products decrease and converge measurably to a value in \([0,1]\). At positive integers, multiplicativity gives \(A_\epsilon(n)=\sum_{d\mid n} b_\epsilon(d)\). In Haar \(L^1\) the same divisor expansion holds, with \(d\mid x\) meaning membership in \(d\widehat{\mathbb Z}\): the sum \(\sum_d |b_\epsilon(d)|/d\) converges by its Euler product, so absolute summation and passage from finite-prime products are justified. Boundedness gives \(A_\epsilon\in L^2\).
+
+Set \(d_\epsilon=\zeta(2+\epsilon)/\zeta(1+\epsilon)\). For each primitive character \(x\mapsto e^{2\pi i ax/q}\), the Haar Fourier coefficient of \(A_\epsilon\) is \[
+ a_q=\sum_{q\mid d}\frac{b_\epsilon(d)}d
+ =d_\epsilon\frac{\mu(\operatorname{rad}q)\varphi(\operatorname{rad}q)}
+ {q^{2+\epsilon}\prod_{p\mid q}(1-p^{-1-\epsilon})}.
+\tag{S1}
+\] Indeed the integral of the character on the divisibility cylinder is \(1/d\) when \(q\mid d\) and zero otherwise. The Euler factor at \(p\) in \(\sum b_\epsilon(d)/d\) is \(D_p=(1-p^{-1-\epsilon})/(1-p^{-2-\epsilon})\). If \(p^k\mid q\), \(k\ge1\), the restricted factor is \(-(p-1)p^{-k(2+\epsilon)}/(1-p^{-2-\epsilon})\). Dividing by \(D_p\) proves (S1). In particular \(a_1=d_\epsilon\) and \(|a_q|\le d_\epsilon q^{-1-\epsilon}\).
+
+Write \(c_q(x)=\sum_{a\bmod q,(a,q)=1}e^{2\pi i ax/q}\) for the Ramanujan sum. Fourier completeness (finite quotient characters are dense in Haar \(L^2\)) gives \[
+ A_\epsilon=\sum_{q\ge1}a_qc_q,\qquad
+ \mathbb E A_\epsilon^2=\sum_{q\ge1}\varphi(q)a_q^2.
+\] For positive integers the expansion also converges absolutely to the divisor sum: \(|c_q(n)|\le\sigma_1(n)\), and the finite identity \(d1_{d\mid n}=\sum_{q\mid d}c_q(n)\) follows by grouping the additive characters modulo \(d\) by primitive denominator. The rearrangement uses \(\sum_d|b_\epsilon(d)|\tau(d)/d<\infty\), again by its Euler product.
+
+For each \emph{fixed} \(\epsilon>0\) and finite block of integer translates, the integer Cesàro second moments and correlations equal the Haar ones. To justify this without a uniform distribution assertion for a discontinuous infinite product, truncate to primes \(p\le P\). The mean squared error, in Haar measure and in the upper integer Cesàro mean, is at most \[
+ R_\epsilon(P)=\sum_{p>P}\frac{(p-1)p^{-2-\epsilon}}{1-p^{-2-\epsilon}}\longrightarrow0.
+\] Use \(0\le A_{\epsilon,P}-A_\epsilon\le1\), \(1-\prod f_p\le\sum(1-f_p)\), and the divisibility frequencies \(\lfloor X/p^j\rfloor/X\le p^{-j}\). For a fixed nonnegative integer translate the same bound holds in the limit: counting up to \(X+h\) changes the upper bound by the factor \(1+h/X\). Finite-prime products are uniformly approximated by periodic valuation truncations, whose integer and Haar means agree. Boundedness and Cauchy--Schwarz extend the assertion to any fixed finite block. No uniformity in simultaneous growth of the block or decrease of \(\epsilon\) is claimed.
+
+\subsection{Value variance and stationary interval energy}\label{value-variance-and-stationary-interval-energy}
+
+\textbf{Theorem.} As \(\epsilon\downarrow0\), \[
+ \operatorname{Var}(A_\epsilon)=\frac{\zeta(3)}2\epsilon+O(\epsilon^2).
+\] For \(S_{\epsilon,H}(x)=\sum_{n=1}^{H}(A_\epsilon(x+n)-d_\epsilon)\) and \(V_\epsilon(H)=\mathbb E|S_{\epsilon,H}|^2\), \[
+ V_\epsilon(H)\le d_\epsilon^2\left(\frac1{4(1-2\epsilon)}+\frac1{2\epsilon}\right)H^{1-2\epsilon}
+ \quad(0<\epsilon<1/2).
+\tag{S2}
+\] For fixed \(H\), \(V_\epsilon(H)=(\zeta(3)/2)H\epsilon+O_H(\epsilon^2)\). In contrast, the full stationary energy satisfies \[
+ J_\epsilon^{\rm stat}:=\sum_{H\ge1}\frac{V_\epsilon(H)}{H(H+1)}
+ =\frac{\zeta(3)}4+O(\epsilon).
+\tag{S3}
+\] It is finite for every \(\epsilon>0\).
+
+\textbf{Proof.} Summation of (S1) over prime-power denominators gives \[
+\begin{split}
+ T_p(\epsilon)&=\frac{(p-1)^3p^{-4-2\epsilon}}{(1-p^{-1-\epsilon})^2(1-p^{-3-2\epsilon})},\\
+ \mathbb E A_\epsilon^2&=d_\epsilon^2\zeta(1+2\epsilon)C(\epsilon),\\
+ C(\epsilon)&=\prod_p (1-p^{-1-2\epsilon})(1+T_p(\epsilon)).
+\end{split}
+\] The local factors are \(1+O(p^{-2})\), with derivatives \(O((\log p)p^{-2})\), uniformly on any fixed bounded nonnegative \(\epsilon\) interval, by expansion of the displayed rational expressions. At zero the factor is \((1-p^{-2})^2/(1-p^{-3})\). Thus \(C(0)=\zeta(3)/\zeta(2)^2\) and \(C(\epsilon)=C(0)+O(\epsilon)\). As \(d_\epsilon=\zeta(2)\epsilon+O(\epsilon^2)\), the second moment and variance have the stated leading term.
+
+By the character expansion, \[
+ V_\epsilon(H)=\sum_{q>1}a_q^2\sum_{a\bmod q,(a,q)=1}\left|\sum_{n=1}^He^{2\pi i an/q}\right|^2.
+\tag{S4}
+\] Writing \(r=H\bmod q\), orthogonality on the entire quotient gives the sum over all nonzero frequencies \(qr-r^2\). The primitive-frequency sum is bounded by \(q^2/4\) for \(q\le H\) and \(qH\) for \(q>H\). Hence \[
+ V_\epsilon(H)\le d_\epsilon^2\left(\tfrac14\sum_{q\le H}q^{-2\epsilon}+H\sum_{q>H}q^{-1-2\epsilon}\right).
+\] Integral comparison yields (S2). At \(\epsilon=1/2\) the first sum is logarithmic, and above that value both terms are bounded, proving the finiteness claim. For a fixed nonzero shift \(h\), the covariance is \(\sum_{q>1}a_q^2c_q(h)=O_h(d_\epsilon^2)\), using the divisor bound for the Ramanujan sum. Expanding the fixed block gives the fixed-\(H\) statement.
+
+To prove (S3), use the generating series \(\sum_{H\ge1}z^H/[H(H+1)]=1+(z^{-1}-1)\log(1-z)\), obtained by subtracting the two logarithmic series. Continuity to the unit circle away from 1 is justified by absolute convergence of the left side. For \(0<t<2\pi\), this gives \[
+ K(t)=\sum_{H\ge1}\frac{|\sum_{n=1}^He^{int}|^2}{H(H+1)}
+ =\log(2\sin(t/2))+\frac{\pi-t}{2}\cot(t/2).
+\] Tonelli in (S4) gives \(J_\epsilon^{\rm stat}=\sum_{q>1}a_q^2 U_q^*\), where \(U_q^*\) sums \(K(2\pi r/q)\) over primitive residues \(1\le r<q\). The unrestricted sum \(U_d=\sum_{1\le r<d}K(2\pi r/d)\) satisfies \[
+ U_d=d\log d+(\gamma_E-\log(2\pi))d+O(\log(2d)).
+\] Here is the endpoint calculation. Subtract \(1/(2x)+1/[2(1-x)]\) from \(K(2\pi x)\). The subtracted function has integral \(-\log(2\pi)\): integrate \((1-2x)(\log\sin\pi x)'/2\) by parts on \([\delta,1-\delta]\), use \(\int_0^1\log(2\sin\pi x)dx=0\), and let \(\delta\downarrow0\) after subtracting the reciprocal terms. Removing \(\log x+\log(1-x)\) then leaves a smooth function on the closed interval, by the elementary endpoint expansions of sine and cotangent. Monotone integral comparison gives an \(O(\log d)\) Riemann-sum error for each logarithm, and a bounded error for the smooth function. The reciprocal terms sum to \(dH_{d-1}=d\log d+\gamma_E d+O(1)\). This proves the formula. Divisor inversion now gives, with \(c=\gamma_E-\log(2\pi)\), \[
+ U_q^*=\varphi(q)\left(\log q+c+\sum_{p\mid q}\frac{\log p}{p-1}\right)+O(2^{\omega(q)}\log(2q)).
+\tag{S5}
+\] For example, the logarithmic prime term follows by expanding \(-\sum_{d\mid q}\mu(d)\log d/d\) prime by prime.
+
+The series that extracts the logarithm in (S5) is \[
+\begin{split}
+ L_\epsilon(s)&=\sum_{q\ge1}\varphi(q)(a_q/d_\epsilon)^2q^{-s}
+ =\zeta(1+2\epsilon+s)C_\epsilon(s),\\
+ C_\epsilon(s)&=\prod_p (1-p^{-1-2\epsilon-s})\left(1+
+ \frac{(p-1)^3p^{-4-2\epsilon-s}}{(1-p^{-1-\epsilon})^2(1-p^{-3-2\epsilon-s})}\right).
+\end{split}
+\] The correction factors are \(1+O(p^{-2+2|\Re s|})\) on a small fixed neighborhood of zero, uniformly for small \(\epsilon\ge0\); their first derivatives satisfy the same bound with a logarithmic factor. Thus the correction product and its derivative are bounded there, and \(C_\epsilon(0)=C(\epsilon)\). The \(\log q\) term is \(-d_\epsilon^2 L_\epsilon'(0)=\zeta(3)/4+O(\epsilon)\), by the Laurent expansion of zeta at 1. The constant term is \(O(\epsilon)\). The prime term is also \(O(\epsilon)\): after factoring the nonnegative Euler series, its multiplier is \(\sum_p [T_p/(1+T_p)]\log p/(p-1)=O(1)\). Finally the error in (S5) is \(O(\epsilon^2)\), since \(\sum_q2^{\omega(q)}\log(2q)/q^2<\infty\). This proves (S3). Each fixed-\(H\) term tends to zero, although the total energy has a positive limit. \(\square\)
+
+\subsection{Fixed origin and a conditional-cylinder calculation}\label{fixed-origin-and-a-conditional-cylinder-calculation}
+
+At every positive integer, \(A_\epsilon(n)\to1/n\) as \(\epsilon\downarrow0\), by the finite product over primes dividing \(n\). In Haar measure the opposite behavior occurs: the factors decrease as \(\epsilon\downarrow0\), and their product has mean \(d_\epsilon\to0\), so the limiting product is zero almost everywhere. Consequently the centered blocks tend to zero at almost every Haar starting point for every fixed \(H\); at the origin they tend to \(H_H=\sum_{n\le H}1/n\).
+
+For the anchored quantity \(E_\epsilon(H)=\sum_{n\le H}A_\epsilon(n)-d_\epsilon H\), let \(J_\epsilon^{\rm orig}=\sum_{H\ge1}|E_\epsilon(H)|^2/[H(H+1)]\), possibly infinite. Fatou gives \[
+ \liminf_{\epsilon\downarrow0}J_\epsilon^{\rm orig}\ge
+ \sum_{H\ge1}\frac{H_H^2}{H(H+1)}=3\zeta(3).
+\tag{S6}
+\] Indeed Abel summation gives the last sum as \(\zeta(3)+2\sum_{n\ge1}H_{n-1}/n^2\); integrating \(\log^2(1-x)/x\) on \((0,1)\) by its power series and also after replacing \(x\) by \(1-x\) gives \(\sum H_{n-1}/n^2=\zeta(3)\). The boundary term vanishes because \(H_H=O(\log(2H))\). The factor twelve between (S3) and this lower bound is a concrete difference between a stationary average and the fixed-origin limit. It is not a contradiction or an estimate for the anchored energy at a fixed \(\epsilon\).
+
+For \(L\ge2\), take the integer \(Q_L=\prod_{p\le L}p^{\lfloor\log L/\log p\rfloor+1}\). With \(y\) Haar, for \(1\le n\le L\) the small-prime valuations of \(Q_Ly+n\) are exactly those of \(n\). Write \(a_n=A_\epsilon(n)\) in this section only, \(B_p=D_p^2(1+T_p(\epsilon))\), and \[
+ \delta=\prod_{p>L}D_p,\quad \eta=\prod_{p>L}B_p,\quad \kappa=\prod_{p>L}(2D_p-1).
+\] All products converge for fixed \(\epsilon>0\); \(\delta>0\). At a prime \(p>L\), distinct shifts in \([1,L]\) cannot both be divisible by \(p\). Their local defects \(1-f\) thus have disjoint supports, giving joint mean \(2D_p-1\). Independence over primes proves \[
+\begin{split}
+ \mathbb E_y A_\epsilon(Q_Ly+n)&=\delta a_n,\\
+ \operatorname{Cov}(A_\epsilon(Q_Ly+n),A_\epsilon(Q_Ly+m))
+ &=(\eta-\kappa)a_n^2 1_{n=m}-(\delta^2-\kappa)a_na_m.
+\end{split}
+\tag{S7}
+\] Normalize the tails by \(Z_n=A_\epsilon(Q_Ly+n)/\delta-a_n\). Then \(\mathbb E Z_n=0\), and their covariance is \(\rho a_n^2 1_{n=m}-\theta a_na_m\), with \(\rho=(\eta-\kappa)/\delta^2\), \(\theta=1-\kappa/\delta^2\ge0\), because \(2D_p-1\le D_p^2\). For \(N\le L\), write \(A(H)=\sum_{n\le H}a_n\). The exact block noise is \[
+\begin{split}
+ \mathcal N(N)&=\mathbb E\sum_{H\le N}\frac{|\sum_{n\le H}Z_n|^2}{H(H+1)}\\
+ &=\rho\sum_{n\le N}a_n^2\left(\frac1n-\frac1{N+1}\right)
+ -\theta\sum_{H\le N}\frac{A(H)^2}{H(H+1)}.
+\end{split}
+\] In particular, \(\mathcal N(N)\le\rho\sum_{n\le N}a_n^2/n\). Centering the normalized finite-block estimator at \(d_\epsilon H\) produces exactly \(\sum_{H\le N}|E_\epsilon(H)|^2/[H(H+1)]+\mathcal N(N)\), by orthogonality of the centered noise. The unknown deterministic term is not controlled by its variance.
+
+For completeness, the source's local small-noise estimate is also useful. For real \(s>1\), the Euler product of the nonnegative multiplicative sequence \(a_n^2\) gives \[
+ \sum_n a_n^2n^{-s}=\frac{\zeta(s)\zeta(s+2\epsilon)}{\zeta(s+\epsilon)^2}G_\epsilon(s),
+\] where \(G_\epsilon(s)\) is bounded above and below uniformly for \(s\ge1\), \(0<\epsilon\le\epsilon_0\). Indeed \(a_p^2=(1-p^{-\epsilon})^2+O(1/p)\), higher prime powers contribute \(O(p^{-2})\), and the correction factors are \(1+O(p^{-2})\) uniformly, with the finitely many small-prime factors bounded and positive. Taking \(s=1+1/\log(2N)\) and using the elementary integral bounds on zeta gives \(\sum_{n\le N}a_n^2/n\ll_{\epsilon_0}1+\epsilon\log(2N)\). Also \(T_p\le p^{-1-2\epsilon}\) and \(((1-D_p)/D_p)^2\le p^{-2-2\epsilon}\). Thus the two products for \(\eta/\delta^2\) and \(\kappa/\delta^2\) give \[
+ \rho\le 2\left(\exp\Big(\sum_{p>L}p^{-1-2\epsilon}\Big)-1\right).
+\] Partial summation from \(\pi(x)\ll x/\log x\) bounds the sum by a constant times \(E_1(2\epsilon\log L)\), where \(E_1(t)=\int_t^\infty e^{-u}du/u\) (the endpoint term can be discarded in an upper bound). Hence if \(t=\epsilon\log L\ge1\), \(\mathcal N(N)\ll_{\epsilon_0} e^{-2t}\) uniformly for \(N\le L\). This is only a local noise estimate. The original record at U8894--8938 derives divergence of the full cylinder-conditioned energy, using the periodic conditional mean and a growing finite Euler product; that longer analytic derivation has not been fully rechecked here and is not a theorem of this article. In particular no all-\(H\) uniform approximation of the fixed origin is inferred.
+
+\subsection{A finite-dimensional Poisson-product limit}\label{a-finite-dimensional-poisson-product-limit}
+
+The existing local model also has a precise finite-dimensional limit, without exchanging the infinite energy and limiting operations. Fix \(t>0\), let \(L=\exp(t/\epsilon)\), and fix distinct positive integers \(n_1,\ldots,n_m\). Define the positive normalized tails \[
+ Y_{\epsilon,i}=\delta^{-1}\prod_{p>L}f_{p,\epsilon}(v_p(Q_Ly+n_i)).
+\] As \(\epsilon\downarrow0\), these converge jointly in distribution and in every fixed real mixed moment to independent copies of \[
+ Y_t=\exp(E_1(t))\prod_{u\in\mathcal P_t}(1-e^{-u}),
+\] where \(\mathcal P_t\) is a Poisson process on \([t,\infty)\) of intensity \(du/u\). The product exists and is positive almost surely, since \(\int_t^\infty|\log(1-e^{-u})|du/u<\infty\).
+
+Here the joint law does not assume independence of the shifts at finite \(\epsilon\). At each \(p>L\) the divisibility events are disjoint, each of probability \(1/p\). Conditional on a hit, the local factor is \(1-p^{-\epsilon}+O(p^{-1-\epsilon})\), uniformly over positive valuations. For any fixed real or purely imaginary exponents \(r_i\), the lower bound \(1-e^{-t}>0\) gives the joint local expectation \[
+ 1+\frac1p\sum_i\big((1-p^{-\epsilon})^{r_i}-1\big)+O_{t,r_i}(p^{-2-\epsilon}).
+\] The sum of the errors and the quadratic logarithm errors tends to zero as \(L\to\infty\). For the smooth exponentially decaying functions occurring here, partial summation of the ordinary prime number theorem gives \(\sum_{p>\exp(t/\epsilon)}F(\epsilon\log p)/p\to\int_t^\infty F(u)du/u\). To check this, on a compact \(u\)-interval use \(\pi(x)\sim x/\log x\) in the partial summation formula (uniform for \(x\ge L\)); on the remaining tail the Chebyshev bound and exponential decay of \(F,F'\) give an integrable bound. The same computation using \(\log D_p=-p^{-1-\epsilon}+O(p^{-2-\epsilon})\) gives \(-\log\delta\to E_1(t)\). It follows that \[
+ \lim\mathbb E\prod_iY_{\epsilon,i}^{r_i}
+ =\exp\left\{\sum_i\int_t^\infty
+ \frac{(1-e^{-u})^{r_i}-1+r_i e^{-u}}u\,du\right\}.
+\] The standard generating functional of the Poisson process follows first for step functions on bounded intervals from independent Poisson counts, then by truncation and dominated convergence for these integrable functions. It gives exactly the displayed moment formula for independent copies of \(Y_t\). Purely imaginary exponents give characteristic-function convergence of the logarithms. Applying the formula with doubled real exponents also supplies uniform integrability for mixed moments. In particular \(\mathbb E Y_t=1\), \(\mathbb E Y_t^2=\exp(E_1(2t))\). For the limiting independent sequence \(X_n=Y_t^{(n)}/n\), the weighted block energy formed \emph{after} this limit equals \[
+ \sum_{H\ge1}\frac{\mathbb E|\sum_{n\le H}X_n|^2}{H(H+1)}
+ =\zeta(3)[2+\exp(E_1(2t))].
+\] Indeed the second moment is \(H_H^2+[\exp(E_1(2t))-1]\sum_{n\le H}n^{-2}\); telescoping gives \(\sum_H[H(H+1)]^{-1}\sum_{n\le H}n^{-2}=\zeta(3)\), and (S6) supplies the other sum. This formula tends to \(3\zeta(3)\) as \(t\to\infty\); it is not an assertion about the full energy of the original process uniformly in \(H\).
+
+\subsection{References and provenance for the stationary calculation}\label{references-and-provenance-for-the-stationary-calculation}
+
+The finite Fourier identities are the classical Ramanujan identities, e.g.~NIST DLMF, §27.10, \url{https://dlmf.nist.gov/27.10}. The only prime distribution inputs above are the ordinary prime number theorem and its Chebyshev upper bound (for example D. J. Newman, \emph{Simple analytic proof of the prime number theorem}, American Mathematical Monthly 87 (1980), 693--696, DOI 10.1080/00029890.1980.11995126; DLMF §27.12). Euler products and the Haar integration are explicitly derived. The source compares the scale-invariant prime-valuation Poisson limit with Bhattacharjee--Molchanov, Theorem 3.6, arXiv:1911.06229; that specific theorem is not an input to the direct shifted-product proof above. Its full text has not been independently rechecked in this compilation. No priority claim is made for the stationary formula, the conditioning method or the Poisson limit; they are particular applications of the classical ingredients.
+
+The actual source is U8514--8691 (stationary expansion, variance, exact energy and fixed-origin distinction), U8823--8892 (finite conditioning and local noise), U8940--8980 (fixed-dimensional Poisson product), and U9094--9112 (later scope correction). The intervening anchored Mellin criterion and the growing-order Riesz/Cesàro argument are not imported; their conditional nature remains explicit in U. The full cylinder-conditioned divergence argument U8894--8938 is read but not certified here; this article does not need it. The later corrections retain the local formulas while ruling out their use as a uniform bound on the anchored energy. The original 30,601-line file is identified in the transfer manifest. No new experiment or independent numerical verification was used.
+
+\section{Part II. Bounded-coefficient crossing control}\label{part-ii.-bounded-coefficient-crossing-control}
+
+The construction in this part is independent of the profinite product; all notation is reset.
+
+\subsection{Exact construction and result}\label{exact-construction-and-result}
+
+Fix \(1/2<\beta<1\), and put \[
+\gamma=\frac{\pi}{\log(3/2)},\qquad r=\beta-\frac12,\qquad
+0<c\le\frac1{2(1-\beta+\gamma)}.
+\] Define \(m_0=0\), \(m_n=c n^{\beta-1}\sin(\gamma\log n)\) for \(n\ge1\), and \[
+a_n=n(m_n-m_{n-1}),\quad
+A_N(t)=\sum_{n\le N}a_n n^{-1/2-it},\quad
+U_j=\left\lceil(3/2)^j\right\rceil,\quad N_j=U_j^2.
+\] Then this single fixed real sequence satisfies:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(|a_n|\le1\) for every \(n\).
+\item
+  \(\sum_{n\le N}a_n=O(N^\beta)=o(N)\) and \(\sum_{n\le N}a_n/n=m_N\to0\).
+\item
+  For every sufficiently large \(j\), \(m_{U_j-1}m_{U_j}<0\), and \(|m_{U_j}|=O(U_j^{\beta-2})=o(1/U_j)\).
+\item
+  For every fixed \(h>0\), \[
+  \int_{-h}^h|A_{N_j}(t)|^2dt
+  \gg_{\beta,c,h}\frac{N_j^{2\beta-1}}{\log N_j}.
+  \tag{1}
+  \]
+\end{enumerate}
+
+\subsection{Proof of the scalar properties}\label{proof-of-the-scalar-properties}
+
+For \(x\ge1\), differentiate \(m(x)=cx^{\beta-1}\sin(\gamma\log x)\): \[
+|m'(x)|\le c(1-\beta+\gamma)x^{\beta-2}.
+\] For \(n\ge2\), the mean-value theorem gives \[
+|a_n|\le cn(1-\beta+\gamma)(n-1)^{\beta-2}
+\le2c(1-\beta+\gamma)\le1.
+\] Also \(a_1=m_1=0\). Telescoping proves the harmonic identity, and discrete summation by parts gives \[
+\sum_{n\le N}a_n=Nm_N-\sum_{n<N}m_n=O(N^\beta).
+\]
+
+The positive roots of the sine factor are \(x_j=(3/2)^j\), none of which is an integer for \(j\ge1\). Successive roots eventually have distance greater than one. Thus \(U_j-1<x_j<U_j\) straddles exactly one root for every sufficiently large \(j\), proving a strict adjacent sign change. Applying the derivative bound between \(x_j\) and \(U_j\) proves the displayed smallness.
+
+\subsection{Critical sum at the squared crossings}\label{critical-sum-at-the-squared-crossings}
+
+Discrete Abel summation gives \[
+A_N(0)=\sqrt N\,m_N-\sum_{n<N}m_n(\sqrt{n+1}-\sqrt n).
+\] The replacement \(\sqrt{n+1}-\sqrt n=(2\sqrt n)^{-1}+O(n^{-3/2})\) has a summable error after multiplication by \(m_n\). Replacing \(\sum n^{r-1}\sin(\gamma\log n)\) by its integral also has a bounded error, since the derivative of its summand has absolute value \(O(n^{r-2})\), a summable function. Integration therefore yields \[
+A_N(0)=cN^r\left[
+\sin\theta-\frac{r\sin\theta-\gamma\cos\theta}
+{2(r^2+\gamma^2)}\right]+O(1),
+\qquad \theta=\gamma\log N.
+\tag{2}
+\] At \(N=N_j\), \(\theta=2j\pi+O(1/U_j)\), and \(N_j^r/U_j=U_j^{2\beta-2}\to0\). Hence \[
+A_{N_j}(0)\sim
+\frac{c\gamma}{2(r^2+\gamma^2)}N_j^r.
+\tag{3}
+\]
+
+\subsection{Local point extraction, with its constants controlled}\label{local-point-extraction-with-its-constants-controlled}
+
+For completeness, the general inequality used to pass from (3) to (1) is \[
+|A_N(0)|\le C_{A,h}\sqrt{\log(2N)}
+\left(\int_{-h}^h|A_N(t)|^2dt\right)^{1/2}
++O_{A,h}(N^{-A}),
+\tag{4}
+\] valid for every fixed \(A,h>0\) and all coefficient sequences with \(|a_n|\le1\).
+
+Here is its elementary proof. Choose \(K=\lceil C\log(2N)\rceil\), with \(C\ge\max(4eh,(A+3)/\log2,1)\), and let \(Q\) be the Taylor polynomial of \(A_N\) of degree less than \(K\) at zero. Real-variable Taylor remainder gives \[
+E:=\sup_{|t|\le h}|A_N(t)-Q(t)|
+\le2\sqrt N\,\frac{(h\log N)^K}{K!}
+\le2\sqrt N\,2^{-K}.
+\] There is no additional exponential factor: derivatives of the real-axis exponentials have modulus \((\log n)^K\).
+
+For Legendre polynomials \(P_j(x)=(2^j j!)^{-1}(d/dx)^j(x^2-1)^j\), normalized by \(P_j(1)=1\), orthogonality has the normalization \(\int_{-1}^1P_jP_k\,dx=2\delta_{jk}/(2j+1)\). These are the \(\alpha=\beta=0\) cases of Szegő's formulas (4.3.1) and (4.3.3), cited below. The kernel \[
+R_K(x)=\sum_{j<K}(2j+1)P_j(0)P_j(x)
+\] reproduces evaluation at zero under measure \(dx/2\) on \([-1,1]\). Its squared norm is \(\sum_{j<K}(2j+1)P_j(0)^2\le K\). Indeed odd terms vanish and \[
+P_{2m}(0)^2=\left(\frac{\binom{2m}{m}}{4^m}\right)^2
+\le\frac1{2m+1}.
+\] The equality at zero follows immediately by taking the coefficient of \(x^{2m}\) in \((x^2-1)^{2m}\) in Rodrigues' formula. The inequality follows by induction, since \((2m+1)(2m+3)<(2m+2)^2\). Orthogonality, followed by Cauchy--Schwarz applied to \(Q(hx)\), yields \[
+|A_N(0)|=|Q(0)|
+\le\sqrt{\frac K{2h}}\|A_N\|_{L^2[-h,h]}+\sqrt K\,E.
+\] The choice of \(C\) proves (4). Substituting (3) proves (1).
+
+\subsection{Meaning, published overlap and limits}\label{meaning-published-overlap-and-limits}
+
+The operation in this example prescribes a slowly decaying oscillatory harmonic sum, then obtains bounded coefficients by a discrete derivative. Its energy lower bound is established for one fixed sequence and its actual crossings. It uses neither row-dependent coefficients nor a numerical experiment.
+
+The already public local Möbius energy paper uses the arithmetic convolution identity of the actual Möbius function. This example does not satisfy that identity. It therefore does not contradict that theorem or any claim about Möbius coefficients. Its independent use is as an exact control for a proposed argument that assumes only the scalar properties numbered 1--3.
+
+The already public common-coefficient obstruction instead concerns a positive mean of residue-character matrices. This construction has a different coefficient sequence, test object and mechanism; it is not that diagonal argument repackaged.
+
+The proof uses elementary Abel summation and classical Legendre orthogonality. No independent novelty claim or claim to refute a published conjecture is made. Equation (4) is the source's previously recorded SQ75 extraction argument, specialized from frequency \(2t\) to \(t\); it is included above to make the example usable without the notebook. No result about zeta-zero location enters the proof.
+
+\subsubsection{Exact classical references and access}\label{exact-classical-references-and-access}
+
+\begin{itemize}
+\tightlist
+\item
+  G. Szegő, \emph{Orthogonal Polynomials}, fourth edition, American Mathematical Society Colloquium Publications \textbf{23}, Providence, 1975, §4.3, formulas \textbf{(4.3.1)} and \textbf{(4.3.3)}, printed pp.67--68. These give Rodrigues' formula and the squared Jacobi norm; setting \(\alpha=\beta=0\) gives precisely the Legendre normalization above. The scanned book at \url{https://people.math.osu.edu/nevai.1/AT/SZEGO/szego=szego1975=ops=OCR.pdf} was downloaded and these pages were read. Web rendering failed, but the PDF itself was accessible. The same norm convention is tabulated in NIST DLMF, Table 18.3.1, \url{https://dlmf.nist.gov/18.3\#T1}.
+\item
+  T. M. Apostol, \emph{Introduction to Analytic Number Theory}, Undergraduate Texts in Mathematics, Springer, 1976, \textbf{Theorem 4.2 (Abel's identity)}, printed pp.77--78. Book DOI: \url{https://doi.org/10.1007/978-1-4757-5579-4}; the containing chapter's publisher record is \url{https://link.springer.com/chapter/10.1007/978-1-4757-5579-4_5}. The publisher exposed metadata/preview, not the full chapter, during this comparison. This is an exact background reference, not an inaccessible dependency: the finite identity used above follows by substituting \(a_n/n=m_n-m_{n-1}\) and shifting the two finite sums, and all subsequent estimates are supplied here.
+\end{itemize}
+
+\subsection{Source locator and correction chain}\label{source-locator-and-correction-chain}
+
+Exact source U: research-state-updated.txt, 30,601 lines, SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}.
+
+\begin{itemize}
+\tightlist
+\item
+  U29831--29865: original construction, actual crossings, Abel asymptotic and energy consequence, labeled MJ97i.
+\item
+  U23989--24021: SQ75, the general fixed-window Legendre extraction with explicit growing-degree constants.
+\item
+  U29746--29830: preceding actual Möbius crossing argument, read to keep the sequence distinction and the cutoff convention.
+\item
+  U29867--29902: MJ98's actual Möbius fractional-part signs; these do not strengthen the scalar model or remove its missing arithmetic structure.
+\item
+  U133--141 and U30294--30299: later summaries retain the scalar-countermodel qualification.
+\item
+  U30436--30482: embedded replay concerns the separate actual \(U=5,7\) Möbius examples and coefficient exponents; it is not a numerical replay of MJ97i.
+\item
+  U30494--30601: MJ104's external-claim audit adds no correction or input to this example.
+\end{itemize}
+
+All mentions of the MJ97i label and the scalar-countermodel language in U were compared. No later correction invalidating this example was found. The proof above retains its exact limitations.
+
+\subsection{Provenance and AI disclosure}\label{provenance-and-ai-disclosure}
+
+Recovered from \nolinkurl{research-state-updated.txt} (U, 30,601 lines through MJ104; SHA-256 \nolinkurl{b276b86b8efb0802eb2b87fe3de9f41584c101690ca7fa5f23975da035d97c52}). Public comparison: \url{https://github.com/cosmosgeek0/Riemann-Hypothesis}, commit \nolinkurl{694cb43c3a1013b9f6e5c6fcc869d69100635c50}. Earlier checks and precise source locators are retained; \texttt{source\_coverage.md} in the transfer lists the additional reading and exclusions. MJ104 and the published local-energy paper are not proof inputs. No new experiment or proof search is reported; historical numerical certificates are identified separately. Priority is not asserted.
+
+\textbf{AI disclosure.} OpenAI ChatGPT assisted with recovery, proof reconstruction and review, literature comparison, drafting and compilation. This is not independent human refereeing or formal proof-assistant certification.
+
+\end{document}
